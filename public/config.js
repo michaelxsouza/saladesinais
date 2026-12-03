@@ -7,20 +7,21 @@ window.SALA_CONFIG = {
   instagram: "",          // cole o link do Instagram para o item aparecer no menu
 
   // Mesas: "wsKey" é o campo "key" que o WebSocket do Grupo Automa manda para esta mesa.
+  // Os nomes abaixo foram obtidos diretamente do socket — não altere sem verificar.
   // Deixe wsKey em branco para usar simulação. "url" abre o jogo na jogouganhou.io.
   mesas: [
-    { id: "brasileira-pragmatic", nome: "Roleta Brasileira", provedor: "Pragmatic Play Live", semente: 101,
-      wsKey: "Brazilian Roulette 1 – Pragmatic",
-      url: "https://jogouganhou.io/games/pragmatic-live/brazilian-roulette" },
-    { id: "immersive-pragmatic", nome: "Immersive Roulette", provedor: "Pragmatic Play Live", semente: 202,
-      wsKey: "Immersive Roulette – Pragmatic",
-      url: "https://jogouganhou.io/games/pragmatic-live/immersive-roulette-deluxe" },
-    { id: "brasileira-playtech", nome: "Roleta Brasileira Live", provedor: "Playtech Live", semente: 303,
-      wsKey: "Brazilian Roulette – Playtech",
+    { id: "brasileira-bet365-playtech", nome: "Roleta Brasileira Bet365", provedor: "Playtech Live", semente: 101,
+      wsKey: "Roleta Brasileira bet365 - Playtech",
       url: "https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" },
-    { id: "aovivo-evolution", nome: "Roleta Ao Vivo", provedor: "Evolution", semente: 404,
-      wsKey: "Roulette Live – Evolution",
-      url: "https://jogouganhou.io/games/evolution/roleta-ao-vivo" }
+    { id: "bet365-dutch-playtech", nome: "Dutch Roulette Bet365", provedor: "Playtech Live", semente: 202,
+      wsKey: "Bet365 Dutch Roulette - Playtech",
+      url: "https://jogouganhou.io/games/playtech-live/bet365-dutch-roulette" },
+    { id: "spread-bet-playtech", nome: "Spread Bet Roulette", provedor: "Playtech Live", semente: 303,
+      wsKey: "Spread Bet Roulette - Playtech",
+      url: "https://jogouganhou.io/games/playtech-live/spread-bet-roulette" },
+    { id: "american-playtech", nome: "American Roulette", provedor: "Playtech Live", semente: 404,
+      wsKey: "American Roulette - Playtech",
+      url: "https://jogouganhou.io/games/playtech-live/american-roulette" }
   ],
 
   // Troque para false quando quiser liberar a área de aulas.
