@@ -1,0 +1,14 @@
+{
+  "name": "saladesinais",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "node teste/motor.test.mjs"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^2.8.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

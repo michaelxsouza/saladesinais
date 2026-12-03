@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c">
+<title>Sinais do Mestre · Sala de sinais de roleta</title>
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<main id="login" class="login">
+  <div class="login-arte" aria-hidden="true"><div class="roda-gira" id="roda-login"></div></div>
+  <form class="login-form" id="form-login" novalidate>
+    <img class="logo" src="img/logo.png" alt="Sinais do Mestre">
+    <p class="sobretitulo">Sala de sinais</p>
+    <h1>Entre na sala</h1>
+    <p class="apoio">Digite seu nome e WhatsApp para acessar os sinais.</p>
+    <label for="nome-campo">Nome</label>
+    <input id="nome-campo" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome" required>
+    <label for="zap-campo">WhatsApp</label>
+    <input id="zap-campo" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="(31) 99999-9999" required>
+    <input class="isca" id="site-campo" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="btn verde" id="btn-entrar" type="submit">Entrar na sala</button>
+    <a class="btn contorno" data-href="urlCasa" target="_blank" rel="noopener">Criar conta na Jogou Ganhou</a>
+    <p class="miudo">Ao entrar, você concorda em receber contato da Jogou Ganhou por WhatsApp.</p>
+    <p class="miudo">+18 · Jogue com responsabilidade.</p>
+  </form>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+
+  <aside class="lateral">
+    <a class="lateral-marca" href="#inicio"><img src="img/logo.png" alt="Sinais do Mestre"><span>Sala de sinais</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#inicio" data-rota="inicio"><i data-ico="casa"></i>Início</a>
+      <a href="#aulas" data-rota="aulas"><i data-ico="aula"></i>Aulas</a>
+      <a href="#sinais" data-rota="sinais"><i data-ico="raio"></i>Sinais<b class="ponto" id="menu-ponto" hidden></b></a>
+      <p class="rotulo">Financeiro</p>
+      <a data-href="urlDeposito" target="_blank" rel="noopener"><i data-ico="cartao"></i>Depositar</a>
+      <a data-href="urlSaque" target="_blank" rel="noopener"><i data-ico="saque"></i>Sacar</a>
+      <p class="rotulo">Conta</p>
+      <a href="#perfil" data-rota="perfil"><i data-ico="pessoa"></i>Perfil</a>
+      <a id="link-insta" target="_blank" rel="noopener" hidden><i data-ico="insta"></i>Instagram</a>
+    </nav>
+    <div class="usuario">
+      <div class="usuario-linha">
+        <span class="avatar" id="avatar">A</span>
+        <span class="usuario-nome" id="nome">Aluno</span>
+        <button class="icone-btn" id="sair" type="button" aria-label="Sair da sala"><i data-ico="sair"></i></button>
+      </div>
+      <a class="btn ouro" data-href="urlDeposito" target="_blank" rel="noopener"><i data-ico="cartao"></i>Depositar</a>
+    </div>
+  </aside>
+
+  <div class="conteudo">
+    <header class="topo-movel">
+      <img src="img/logo.png" alt="Sinais do Mestre">
+      <a class="btn ouro pequeno" data-href="urlDeposito" target="_blank" rel="noopener">Depositar</a>
+    </header>
+
+    <p class="faixa-sim" id="faixa-sim"><b>Modo simulação.</b> Os números e os sinais ainda são gerados para demonstração e não correspondem às mesas reais.</p>
+
+    <!-- INÍCIO -->
+    <section class="tela" id="tela-inicio">
+      <div class="heroi">
+        <div class="heroi-texto">
+          <p class="sobretitulo">Sinais do Mestre · Sala de sinais</p>
+          <h1>Bem-vindo(a), <span id="heroi-nome">aluno</span>.</h1>
+          <p class="apoio">Os sinais saem o tempo todo. Escolha a mesa, espere a entrada confirmada e acompanhe o placar do dia.</p>
+          <div class="heroi-acoes">
+            <a class="btn verde" href="#sinais"><i data-ico="raio"></i>Abrir os sinais</a>
+            <a class="btn contorno" href="#aulas">Ver as aulas</a>
+          </div>
+        </div>
+        <div class="heroi-arte" aria-hidden="true"><div class="roda-gira" id="roda-heroi"></div></div>
+      </div>
+
+      <div class="cabeca"><h2>Mesas agora</h2><a href="#sinais">Ver sala completa</a></div>
+      <div class="mesas-grade" id="mesas-grade"></div>
+
+      <div class="cabeca"><h2>Aulas</h2><a href="#aulas">Todas as aulas</a></div>
+      <div class="aulas-grade" id="aulas-inicio"></div>
+    </section>
+
+    <!-- AULAS -->
+    <section class="tela" id="tela-aulas" hidden>
+      <div class="titulo-tela"><p class="sobretitulo">Treinamento</p><h1>Aulas</h1>
+        <p class="apoio">Assista na ordem antes de seguir os sinais.</p></div>
+      <div class="aulas-grade" id="aulas-todas"></div>
+    </section>
+
+    <!-- SINAIS -->
+    <section class="tela" id="tela-sinais" hidden>
+      <div class="sinais-topo">
+        <div class="titulo-tela"><p class="sobretitulo">Ao vivo</p><h1>Sinais</h1></div>
+        <div class="controles">
+          <div class="abas" id="abas" role="tablist" aria-label="Mesas"></div>
+          <label class="seletor"><span>Estratégia</span><select id="estrategia"></select></label>
+        </div>
+      </div>
+
+      <div class="sinais-grade">
+        <div class="coluna">
+          <article class="painel sinal" id="sinal" aria-live="polite">
+            <div class="sinal-roda" id="roda-sinal"></div>
+            <div class="sinal-info">
+              <p class="sobretitulo" id="sinal-mesa"></p>
+              <p class="estado"><i class="pulso"></i><span id="estado-txt">Analisando a mesa</span></p>
+              <p class="motivo" id="motivo"></p>
+              <div class="fichas" id="fichas"></div>
+              <dl class="dados">
+                <div><dt>Tentativa</dt><dd id="tentativa">–</dd></div>
+                <div><dt>Fichas</dt><dd id="qtd-fichas">–</dd></div>
+                <div><dt>Giro em</dt><dd id="contagem">–</dd></div>
+              </dl>
+              <div class="barra"><i id="barra"></i></div>
+              <a class="btn verde" id="btn-jogar" target="_blank" rel="noopener"><i data-ico="tocar"></i><span id="btn-jogar-txt">Jogar agora</span></a>
+            </div>
+            <div class="pano-bloco">
+              <h3 id="pano-titulo">Onde marcar</h3>
+              <div class="pano" id="pano" role="img" aria-labelledby="pano-titulo"></div>
+              <p class="pano-legenda" id="pano-legenda"></p>
+            </div>
+          </article>
+
+          <article class="painel">
+            <h3>Últimos resultados</h3>
+            <div class="ultimos" id="ultimos"></div>
+          </article>
+        </div>
+
+        <div class="coluna">
+          <article class="painel">
+            <h3>Placar de hoje</h3>
+            <div class="placar">
+              <div><strong class="t-verde" id="p-green">0</strong><span>Green</span></div>
+              <div><strong class="t-rubi" id="p-red">0</strong><span>Red</span></div>
+              <div><strong id="p-taxa">–</strong><span>Acerto</span></div>
+            </div>
+          </article>
+          <article class="painel">
+            <h3>Sinais de hoje</h3>
+            <ul class="hist" id="hist"></ul>
+          </article>
+          <label class="som"><input type="checkbox" id="som"> Avisar com som quando sair sinal</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section class="tela" id="tela-perfil" hidden>
+      <div class="titulo-tela"><p class="sobretitulo">Conta</p><h1>Perfil</h1></div>
+      <article class="painel perfil">
+        <span class="avatar grande" id="perfil-avatar">A</span>
+        <div><strong id="perfil-nome">Aluno</strong><p class="apoio" id="perfil-acesso">Acesso pela conta da Jogou Ganhou.</p></div>
+        <button class="btn contorno" id="sair2" type="button">Sair da sala</button>
+      </article>
+    </section>
+
+    <footer class="rodape">+18. Sinais são sugestões de entrada e não garantem ganho: cada giro é independente. Jogue com responsabilidade e só com o que pode perder.</footer>
+  </div>
+
+  <nav class="inferior" aria-label="Principal">
+    <a href="#inicio" data-rota="inicio"><i data-ico="casa"></i>Início</a>
+    <a href="#aulas" data-rota="aulas"><i data-ico="aula"></i>Aulas</a>
+    <a href="#sinais" data-rota="sinais"><i data-ico="raio"></i>Sinais</a>
+    <a href="#perfil" data-rota="perfil"><i data-ico="pessoa"></i>Perfil</a>
+  </nav>
+</div>
+
+<!-- Aula (vídeo) -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-topo"><strong id="modal-titulo"></strong><button class="icone-btn" id="modal-fechar" type="button" aria-label="Fechar aula">✕</button></div>
+    <div class="modal-video" id="modal-video"></div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
