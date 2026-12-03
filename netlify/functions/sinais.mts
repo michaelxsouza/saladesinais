@@ -2,10 +2,11 @@ import type { Config } from "@netlify/functions";
 
 // GET /api/sinais  →  Server-Sent Events com últimos resultados de cada mesa
 // O frontend escuta e atualiza o histórico em tempo real.
-// A chave do WebSocket fica aqui no servidor — nunca vai ao browser.
+// A chave do WebSocket fica na variável de ambiente WS_KEY (Netlify env vars) —
+// nunca vai ao browser nem fica exposta no repositório.
 
 const WS_URL = "wss://ws.grupoautoma.com/roulette";
-const WS_KEY = "adm-master-key-2024";
+const WS_KEY = process.env.WS_KEY ?? "";
 
 // Mantém um cache dos últimos resultados para entregar imediatamente ao conectar.
 // (escopo do processo — compartilhado entre invocações quentes da função)
@@ -14,6 +15,7 @@ let wsConn: WebSocket | null = null;
 let wsReconect: ReturnType<typeof setTimeout> | null = null;
 
 function iniciarWS() {
+  if (!WS_KEY) return; // sem chave configurada, não conecta
   if (wsConn && (wsConn.readyState === WebSocket.OPEN || wsConn.readyState === WebSocket.CONNECTING)) return;
   try {
     wsConn = new WebSocket(`${WS_URL}?key=${WS_KEY}`);
