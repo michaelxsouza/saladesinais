@@ -10,6 +10,9 @@ window.SALA_CONFIG = {
   // Os nomes abaixo foram obtidos diretamente do socket — não altere sem verificar.
   // Deixe wsKey em branco para usar simulação. "url" abre o jogo na jogouganhou.io.
   mesas: [
+    { id: "brasileira-playtech", nome: "Roleta Brasileira Live", provedor: "Playtech Live", semente: 100,
+      wsKey: "Roleta Brasileira - Playtech",
+      url: "https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" },
     { id: "brasileira-bet365-playtech", nome: "Roleta Brasileira Bet365", provedor: "Playtech Live", semente: 101,
       wsKey: "Roleta Brasileira bet365 - Playtech",
       url: "https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" },
