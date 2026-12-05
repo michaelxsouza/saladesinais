@@ -1176,3 +1176,143 @@ i[data-ico] svg{width:100%;height:100%}
 @media(max-width:760px){
   .sala-col-esq{width:100%;}
 }
+
+/* ============================================================
+   POLIMENTO FINAL — Últimos resultados + Toggle som + Banner
+   ============================================================ */
+
+/* -- 1) ÚLTIMOS RESULTADOS: bolinhas maiores e com glow ----- */
+.ultimos{
+  display:flex;flex-wrap:wrap;gap:6px;padding:4px 0;
+}
+/* bolinha base */
+.ultimos .num{
+  width:34px;height:34px;
+  font:italic 800 13px/1 var(--titulo);
+  border-radius:50%;
+  box-shadow:0 2px 8px #0005;
+  transition:transform .15s;
+}
+.ultimos .num:first-child{
+  width:40px;height:40px;
+  font-size:16px;
+  box-shadow:0 0 0 2px var(--painel),0 0 0 4px var(--verde),0 4px 16px #26fb6b30;
+}
+.ultimos .num.vermelho{background:var(--rubi);}
+.ultimos .num.preto{background:#222725;}
+.ultimos .num.verde{background:#0e7a45;}
+.ultimos .num:hover{transform:scale(1.12);}
+
+/* -- 2) TOGGLE SOM: substitui checkbox nativo --------------- */
+.som{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--painel2);
+  border:1px solid var(--linha);
+  cursor:pointer;
+  margin-top:8px;
+  font:500 12px/1 var(--corpo);
+  color:var(--nevoa);
+  user-select:none;
+}
+.som:hover{color:var(--texto);}
+.som input[type="checkbox"]{display:none;}
+/* trilho do toggle */
+.som::after{
+  content:"";
+  display:block;
+  width:36px;height:20px;
+  border-radius:99px;
+  background:var(--painel);
+  border:1px solid var(--linha);
+  flex:none;
+  position:relative;
+  transition:background .2s,border-color .2s;
+}
+/* bolinha do toggle via pseudo no input */
+.som:has(input:checked)::after{
+  background:#26fb6b30;
+  border-color:#26fb6b60;
+}
+/* círculo branco que se move */
+.som{position:relative;}
+.som::before{
+  content:"";
+  position:absolute;
+  right:14px;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:var(--nevoa);
+  top:50%;transform:translateY(-50%) translateX(0);
+  transition:transform .2s,background .2s;
+  z-index:1;
+  pointer-events:none;
+}
+.som:has(input:checked)::before{
+  transform:translateY(-50%) translateX(-16px);
+  background:var(--verde);
+}
+
+/* -- 3) BANNER de abertura da mesa: mais impacto ------------ */
+.mav-banner{
+  min-height:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.mav-corpo{
+  padding:28px 28px;
+  gap:20px;
+}
+.mav-label{
+  font:700 10px/1 var(--corpo);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--verde);
+  display:flex;align-items:center;gap:6px;
+}
+.mav-label::before{
+  content:"";display:inline-block;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--verde);
+  animation:pulsar 2s infinite;
+}
+.mav-titulo{
+  font:italic 800 clamp(1.3rem,3vw,1.8rem)/1.1 var(--titulo);
+  text-transform:uppercase;color:var(--texto);
+  letter-spacing:.03em;
+}
+.mav-sub{
+  font:400 12px/1 var(--corpo);
+  color:var(--nevoa);
+  opacity:.8;
+}
+.mav-btn{
+  background:var(--verde);color:#000;
+  font:italic 800 14px/1 var(--titulo);
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:13px 22px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .15s,transform .15s,box-shadow .15s;
+  box-shadow:0 4px 20px #26fb6b30;
+  white-space:nowrap;
+}
+.mav-banner:hover .mav-btn{
+  background:#00e87a;
+  transform:scale(1.03);
+  box-shadow:0 6px 28px #26fb6b50;
+}
+/* fundo: gradiente mais dramático */
+.mav-bg{
+  background:linear-gradient(135deg,#0d2018 0%,#0b0d0c 55%,#111a0f 100%);
+}
+/* grade sutil decorativa */
+.mav-bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:.3;
+}
