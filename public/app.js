@@ -345,12 +345,15 @@
     // Link fallback (caso JS falhe ou usuário não esteja logado na JG)
     var url = mesa.url || C.urlCasa || "https://jogouganhou.io";
     if (linkBtn) linkBtn.href = url;
-    // Se tiver sessão JG ativa, abre o iframe automaticamente
+    // Se tiver sessão JG ativa, abre o iframe autenticado automaticamente
     var jgTok = ler(CHAVE_JG);
     if (jgTok && !jgSessionId) {
       // Fechar iframe anterior se mudou de mesa
       fecharIframe();
       abrirSessaoJogo();
+    } else if (!jgTok && !jgSessionId) {
+      // Sem sessão JG: abre iframe com URL pública da mesa
+      abrirIframe(url, null);
     }
   }
 
