@@ -1842,3 +1842,18 @@ i[data-ico] svg{width:100%;height:100%}
     display:none;
   }
 }
+
+/* ---------- Aviso de GREEN (número que saiu) ---------- */
+.green-aviso{
+  position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:200;
+  display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);
+  padding:12px 22px 12px 14px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,#0b6b3a,#26fb6b);color:#03140a;
+  box-shadow:0 14px 44px #26fb6b66,inset 0 0 0 1px #ffffff40;
+  animation:green-entra .4s cubic-bezier(.2,1.3,.3,1);
+}
+.green-aviso b{display:block;font:italic 800 34px/1 var(--titulo);letter-spacing:.05em}
+.green-aviso small{display:block;margin-top:2px;font:600 13px/1.25 var(--corpo);opacity:.85}
+.green-aviso .num{box-shadow:0 0 0 3px #ffffffaa,0 6px 16px #0006}
+@keyframes green-entra{from{opacity:0;transform:translateX(-50%) translateY(-22px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.green-aviso{animation:none}}

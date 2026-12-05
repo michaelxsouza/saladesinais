@@ -241,6 +241,7 @@
   /* ---------- Sinais ---------- */
   var mesa = M.MESAS[0], estrategia = M.ESTRATEGIAS[0];
   var ultimoHash = null, sinalVisto = null, primeira = true;
+  var abertos = {}, tGreen; // sinais que estavam em jogo (para avisar o GREEN quando fecharem)
 
   function ficha(n, tam) { return '<span class="num ' + M.cor(n) + (tam ? " " + tam : "") + '">' + n + "</span>"; }
   function hora(ms) {
@@ -505,13 +506,45 @@
       .observe(sel, { childList: true });
   })();
   /* -- fim dropdown customizado -- */
-  function redesenhar() { ultimoHash = null; primeira = true; atualizar(); }
+  function redesenhar() { ultimoHash = null; primeira = true; abertos = {}; atualizar(); }
 
   function bip() {
     try {
       var A = window.AudioContext || window.webkitAudioContext, a = new A(), o = a.createOscillator(), g = a.createGain();
       o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.25);
     } catch (e) {}
+  }
+
+  function bipGreen() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext, a = new A(), g = a.createGain();
+      g.gain.value = 0.08; g.connect(a.destination);
+      [880, 1320].forEach(function (f, i) {
+        var o = a.createOscillator(); o.frequency.value = f; o.connect(g);
+        o.start(a.currentTime + i * 0.14); o.stop(a.currentTime + i * 0.14 + 0.16);
+      });
+    } catch (e) {}
+  }
+
+  // Aviso grande de GREEN com o número que saiu
+  function mostrarGreen(x) {
+    var el = $("green-aviso"); if (!el) return;
+    el.innerHTML = ficha(x.numero, "g") +
+      '<div><b>GREEN!</b><small>' + (x.estr ? esc(x.estr) + " · " : "") + "saiu o " + x.numero +
+      " na " + x.tentativa + "ª tentativa</small></div>";
+    el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    clearTimeout(tGreen); tGreen = setTimeout(function () { el.hidden = true; }, 8000);
+    if ($("som").checked) bipGreen();
+    if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+  }
+
+  function avisarResultados(sinais) {
+    sinais.forEach(function (x) {
+      if (x.status === "ativo") { abertos[x.id] = true; return; }
+      if (!abertos[x.id]) return;
+      delete abertos[x.id];
+      if (x.status === "green") mostrarGreen(x);
+    });
   }
 
   /* Pano (mesa de apostas). */
@@ -673,6 +706,7 @@
         '</span><span class="hist-selo selo ' + x.status + '">' + selo + "</span></li>";
     }).join("") : '<li class="vazio">Nenhum sinal ainda hoje nesta mesa.</li>';
 
+    avisarResultados(d.sinais);
     var id = s ? s.id : null;
     if (!primeira && id && id !== sinalVisto) {
       if ($("som").checked) bip();

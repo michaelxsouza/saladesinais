@@ -17,6 +17,7 @@
 
   // Histórico real por wsKey — preenchido pelo app.js via /api/sinais
   var histReal = {};  // { wsKey: [n0, n1, n2, ...] } — índice 0 = mais recente
+  var histTotal = {}; // { wsKey: total de resultados já vistos } — dá ids de sinal estáveis mesmo se a lista deslizar
   var histTempo = {}; // { wsKey: [ms|null, ...] } — quando cada resultado chegou (mesmo índice de histReal)
 
   var MESAS = (g.SALA_CONFIG && g.SALA_CONFIG.mesas && g.SALA_CONFIG.mesas.length) ? g.SALA_CONFIG.mesas : [
@@ -177,7 +178,7 @@
         var g2 = estrategia.gatilho(hist.slice(0, i + 1));
         if (g2) {
           aberto = {
-            id: mesa.id + ":" + estrategia.id + ":" + i, idx: i,
+            id: mesa.id + ":" + estrategia.id + ":" + ((histTotal[mesa.wsKey] || historicoReal.length) - historicoReal.length + i), idx: i,
             hora: (histTempo[mesa.wsKey] || [])[historicoReal.length - 1 - i] || null,
             estr: estrategia.nome, tentativas: estrategia.tentativas,
             alvos: g2.alvos, aposta: g2.aposta || null,
@@ -256,6 +257,7 @@
     var agora = Date.now(), t = [], k, j, n, ok;
     if (!antigo || !antigo.length) {
       for (j = 0; j < novo.length; j++) t.push(null); // histórico anterior: hora desconhecida
+      histTotal[wsKey] = novo.length;
     } else {
       // k = quantos resultados novos entraram no começo da lista
       for (k = 0; k <= novo.length; k++) {
@@ -263,6 +265,7 @@
         for (j = 0; j < n; j++) if (novo[k + j] !== antigo[j]) { ok = false; break; }
         if (ok) break;
       }
+      histTotal[wsKey] = (histTotal[wsKey] || antigo.length) + k;
       for (j = 0; j < k; j++) t.push(agora);
       for (j = 0; j < novo.length - k; j++) t.push(tempos[j] === undefined ? null : tempos[j]);
     }
