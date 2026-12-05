@@ -69,14 +69,43 @@ i[data-ico] svg{width:100%;height:100%}
 
 /* ---------- Login ---------- */
 .login{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+/* ---------- Login: Mestre com a roleta girando ---------- */
 .login-arte{
-  position:relative;
-  background:
-    linear-gradient(to right, transparent 60%, #0b0d0c 100%),
-    url("img/mestre-roleta.png") center/cover no-repeat;
-  overflow:hidden;
+  position:relative;background:#050807;overflow:hidden;
+  container-type:size;
 }
-.login-arte .roda-gira{position:absolute;width:min(120vh,900px);right:-18%;top:50%;margin-top:calc(min(120vh,900px)/-2);opacity:.08;mix-blend-mode:screen}
+.login-arte::after{ /* funde a foto com o formulário */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,transparent 86%,#0b0d0c 100%);
+}
+.login-arte #roda-login{display:none}
+.mestre-cena{
+  position:absolute;left:50%;top:50%;
+  width:max(100cqw,100cqh);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  container-type:inline-size;overflow:hidden;
+}
+.mestre-img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mestre-frente{clip-path:polygon(84.69% 74.96%,94.90% 74.96%,94.90% 79.74%,96.09% 82.54%,97.69% 84.13%,100.00% 85.33%,100.00% 92.50%,79.74% 92.50%,79.74% 87.72%,82.14% 85.73%,83.73% 84.53%,85.73% 82.93%,85.17% 79.74%,84.69% 77.35%)}
+/* disco: centro da roleta em (90.1%, 89.95%), achatado para a perspectiva da foto */
+.mestre-disco{
+  position:absolute;left:40.6%;top:40.45%;width:99%;height:99%;
+  transform:scaleY(.27);pointer-events:none;
+}
+.mestre-disco svg{display:block;width:100%;height:100%;overflow:visible}
+.mestre-disco .gira{transform-origin:0 0;animation:mestre-gira 11s linear infinite}
+.mestre-disco .n{font:700 11px/1 "Barlow Condensed",Arial,sans-serif;fill:#f1e4d0;text-anchor:middle;dominant-baseline:central}
+.mestre-disco .fret{stroke:#d9b56a;stroke-width:.9;stroke-linecap:round}
+@keyframes mestre-gira{from{transform:rotate(-27deg)}to{transform:rotate(333deg)}}
+/* bola de marfim girando no sentido contrário */
+.mestre-bola-x,.mestre-bola-y{position:absolute;display:block}
+.mestre-bola-x{left:90.1%;top:89.95%;width:0;height:0;animation:mestre-bx 3.4s ease-in-out infinite alternate}
+.mestre-bola-y{left:0;top:0;animation:mestre-by 3.4s ease-in-out -.85s infinite alternate}
+.mestre-bola{position:absolute;left:-.9cqw;top:-.9cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#efe6d6 55%,#b9ad98);box-shadow:0 .3cqw .5cqw #000a}
+@keyframes mestre-bx{from{transform:translateX(-52.6cqw)}to{transform:translateX(52.6cqw)}}
+@keyframes mestre-by{from{transform:translateY(-14.2cqw)}to{transform:translateY(14.2cqw)}}
+@media(prefers-reduced-motion:reduce){.mestre-disco .gira,.mestre-bola-x,.mestre-bola-y{animation:none!important}}
 .login-form{align-self:center;justify-self:center;width:100%;max-width:420px;padding:32px}
 .login-form .logo{display:block;width:260px;max-width:100%;height:auto;margin:0 0 26px}
 .login-form h1{font-size:40px;margin-bottom:12px}
