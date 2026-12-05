@@ -1546,3 +1546,30 @@ i[data-ico] svg{width:100%;height:100%}
   overflow:visible !important;
   text-overflow:unset !important;
 }
+
+/* ========================================================
+   FIX: iframe da mesa no mobile — altura explícita
+   ======================================================== */
+@media(max-width:760px){
+  .sc-mesa-iframe-wrap{
+    flex:none;
+    height:320px;
+    min-height:320px;
+  }
+  .sc-mesa-iframe-wrap iframe{
+    height:320px;
+    min-height:320px;
+  }
+  /* sala-col-dir precisa manter display flex para o topo funcionar */
+  .sala-col-dir{
+    display:flex !important;
+    flex-direction:column;
+    height:auto;
+    min-height:0;
+  }
+  /* banner da mesa: altura mínima garantida */
+  .mav-banner{
+    min-height:200px;
+    flex:1;
+  }
+}
