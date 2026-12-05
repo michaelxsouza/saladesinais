@@ -1,9 +1,26 @@
+
+// ---- Contador de alunos online simulado ----
+(function() {
+  var base = 180 + Math.floor(Math.random() * 120); // 180–300
+  var el = document.getElementById('online-num');
+  if (!el) return;
+  el.textContent = base;
+  setInterval(function() {
+    var delta = Math.random() < 0.5 ? 1 : -1;
+    var chance = Math.random();
+    if (chance > 0.7) delta *= 2;
+    base = Math.max(140, Math.min(420, base + delta));
+    el.textContent = base;
+  }, 7000); // varia a cada 7s
+})();
+
 /* Interface da Sala de Sinais. Regras e resultados ficam em motor.js; textos e links em config.js. */
 (function () {
   "use strict";
   var M = window.Motor, C = window.SALA_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
   var CHAVE = "sala.sessao";
+  var CHAVE_JG = "sala.jg.cookie";  // cookie de sessão da Jogou Ganhou
   var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
 
   function ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -74,35 +91,53 @@
     if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
     return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
   }
-  $("zap-campo").addEventListener("input", function () { this.value = mascaraZap(this.value); });
-
+  // ── Login com conta Jogou Ganhou ──────────────────────────────────────────
   $("form-login").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var nome = $("nome-campo").value.replace(/\s+/g, " ").trim();
-    var zap = $("zap-campo").value.replace(/\D/g, "");
+    var email = ($("email-campo") ? $("email-campo").value.trim() : "");
+    var senha = ($("senha-campo") ? $("senha-campo").value : "");
     $("erro").textContent = "";
-    if (nome.length < 2) { $("erro").textContent = "Digite seu nome."; $("nome-campo").focus(); return; }
-    if (zap.length < 10 || zap.length > 11) { $("erro").textContent = "Digite seu WhatsApp com DDD."; $("zap-campo").focus(); return; }
+    if (!email || email.indexOf("@") < 0) { $("erro").textContent = "Digite um e-mail válido."; $("email-campo") && $("email-campo").focus(); return; }
+    if (!senha) { $("erro").textContent = "Digite sua senha."; $("senha-campo") && $("senha-campo").focus(); return; }
 
     var btn = $("btn-entrar"); btn.disabled = true; btn.textContent = "Entrando…";
-    fetch("/api/entrar", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ nome: nome, whatsapp: zap, site: $("site-campo").value }) })
+    fetch("/api/jg?acao=login", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: email, senha: senha }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.ok) return entrar(j);
-        $("erro").textContent = (j && j.mensagem) || "Não foi possível concluir o cadastro agora.";
+        if (j && j.ok && j.cookie) {
+          gravar(CHAVE_JG, j.cookie);
+          var nomeJG = (j.usuario && j.usuario.nome) ? j.usuario.nome : email.split("@")[0];
+          return entrar({ nome: nomeJG, token: j.cookie, expira: Date.now() + 8 * 3600e3 });
+        }
+        $("erro").textContent = (j && j.mensagem) || "E-mail ou senha incorretos.";
       })
       .catch(function () {
-        if (local) return entrar({ nome: nome.split(" ")[0], demo: true, token: "local", expira: Date.now() + 864e5 });
-        $("erro").textContent = "Sem conexão com o servidor. Tente de novo em instantes.";
+        if (local) return entrar({ nome: "Aluno", demo: true, token: "local", expira: Date.now() + 864e5 });
+        $("erro").textContent = "Sem conexão. Tente de novo em instantes.";
       })
       .then(function () { btn.disabled = false; btn.textContent = "Entrar na sala"; });
   });
   function entrar(s) {
     gravar(CHAVE, { nome: s.nome || "Aluno", token: s.token, expira: s.expira, demo: !!s.demo });
     abrirSala();
+    // Buscar dados JG após login
+    var jgTok = ler(CHAVE_JG);
+    if (jgTok) { buscarUsuarioJG(jgTok); buscarCarteiraJG(jgTok); }
   }
-  function sair() { apagar(CHAVE); location.hash = ""; location.reload(); }
+  function sair() {
+    var jgTok = ler(CHAVE_JG);
+    if (jgTok) {
+      // Logout na JG (fire-and-forget)
+      fetch("/api/jg?acao=logout", { method: "POST", headers: { "content-type": "application/json", "x-jg-cookie": jgTok }, body: JSON.stringify({}) }).catch(function () {});
+    }
+    clearInterval(pingInterval);
+    jgSessionId = null;
+    apagar(CHAVE);
+    localStorage.removeItem(CHAVE_JG);
+    location.hash = "";
+    location.reload();
+  }
   $("sair").addEventListener("click", sair);
   $("sair2").addEventListener("click", sair);
 
@@ -173,6 +208,8 @@
 
   /* ---------- SSE — dados reais do WebSocket via backend ---------- */
   var intervaloTick;    // referência do setInterval de simulação
+  var ultimoFim = Date.now();    // timestamp do último evento "fim" do SSE (inicia agora para countdown imediato)
+  var INTERVALO_SSE = 10000; // 10 s entre ciclos
 
   function conectarSSE() {
     if (!window.EventSource) return;  // browser antigo: fica simulando
@@ -190,8 +227,9 @@
 
     // O backend fecha o stream após mandar tudo; reabre após 10 s para novas rodadas
     es.addEventListener("fim", function () {
+      ultimoFim = Date.now();
       es.close();
-      setTimeout(conectarSSE, 10000);
+      setTimeout(conectarSSE, INTERVALO_SSE);
     });
 
     es.onerror = function () {
@@ -209,6 +247,128 @@
     return new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
   }
 
+  /* ---------- Mesa ao vivo — iframe com sessão JG ---------- */
+  var jgSessionId = null;        // ID da sessão de jogo atual
+  var pingInterval = null;       // setInterval do ping (a cada 4 min)
+
+  function abrirIframe(url, sessionId) {
+    var wrap = $("mav-iframe-wrap");
+    var iframe = $("mav-iframe");
+    var banner = $("btn-abrir-mesa");
+    var fecharBtn = $("btn-fechar-iframe");
+    if (!wrap || !iframe) return;
+    iframe.src = url;
+    wrap.hidden = false;
+    banner.hidden = true;
+    if (fecharBtn) fecharBtn.hidden = false;
+    jgSessionId = sessionId;
+    // Ping a cada 4 min (antes do limite de 5 min do servidor)
+    clearInterval(pingInterval);
+    pingInterval = setInterval(function () {
+      var jgTok = ler(CHAVE_JG);
+      if (!jgTok || !jgSessionId) { clearInterval(pingInterval); return; }
+      fetch("/api/jg?acao=ping", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-jg-cookie": jgTok },
+        body: JSON.stringify({ sessionId: jgSessionId })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          // Se sessão encerrada pelo servidor, recarrega nova sessão automaticamente
+          if (j && j.sessaoEncerrada) {
+            clearInterval(pingInterval);
+            jgSessionId = null;
+            abrirSessaoJogo();
+          }
+        })
+        .catch(function () {});
+    }, 4 * 60 * 1000);
+  }
+
+  function fecharIframe() {
+    var wrap = $("mav-iframe-wrap");
+    var iframe = $("mav-iframe");
+    var banner = $("btn-abrir-mesa");
+    var fecharBtn = $("btn-fechar-iframe");
+    clearInterval(pingInterval);
+    jgSessionId = null;
+    if (iframe) iframe.src = "";
+    if (wrap) wrap.hidden = true;
+    if (banner) banner.hidden = false;
+    if (fecharBtn) fecharBtn.hidden = true;
+  }
+
+  function abrirSessaoJogo() {
+    var jgTok = ler(CHAVE_JG);
+    if (!jgTok || !mesa) return;
+    var banner = $("btn-abrir-mesa");
+    var btnTxt = $("mav-btn-txt");
+    if (btnTxt) btnTxt.textContent = "Abrindo mesa…";
+    if (banner) banner.setAttribute("aria-busy", "true");
+    fetch("/api/jg?acao=jogar", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-jg-cookie": jgTok },
+      body: JSON.stringify({ gameId: mesa.gameId || "ba98551e-3ebc-4e8c-8759-bb3603ea54b5", device: /Mobi/i.test(navigator.userAgent) ? "mobile" : "desktop" })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (banner) banner.removeAttribute("aria-busy");
+        if (j && j.ok && j.url) {
+          abrirIframe(j.url, j.sessionId);
+        } else if (j && j.mensagem) {
+          if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
+          avisar(j.mensagem);
+          // 401 = sessão JG expirou, precisa logar de novo
+          if (j.mensagem && j.mensagem.indexOf("expirada") >= 0) {
+            apagar(CHAVE_JG);
+          }
+        } else {
+          if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
+        }
+      })
+      .catch(function () {
+        if (banner) banner.removeAttribute("aria-busy");
+        if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
+        // Fallback: abre a URL direta em nova aba
+        window.open(mesa.url || C.urlCasa || "https://jogouganhou.io", "_blank", "noopener");
+      });
+  }
+
+  function atualizarIframeMesa() {
+    var linkBtn = $("btn-abrir-mesa");
+    var nomeEl = $("mesa-ao-vivo-nome");
+    var labelEl = $("mesa-ao-vivo-label");
+    if (!mesa) return;
+    // Atualiza textos do banner
+    if (nomeEl) nomeEl.textContent = mesa.nome;
+    if (labelEl) labelEl.textContent = "Abrir " + mesa.nome;
+    // Link fallback (caso JS falhe ou usuário não esteja logado na JG)
+    var url = mesa.url || C.urlCasa || "https://jogouganhou.io";
+    if (linkBtn) linkBtn.href = url;
+    // Se tiver sessão JG ativa, abre o iframe automaticamente
+    var jgTok = ler(CHAVE_JG);
+    if (jgTok && !jgSessionId) {
+      // Fechar iframe anterior se mudou de mesa
+      fecharIframe();
+      abrirSessaoJogo();
+    }
+  }
+
+  // Clique no banner abre sessão (em vez de seguir o href)
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("#btn-abrir-mesa"); if (!b) return;
+    var jgTok = ler(CHAVE_JG);
+    if (!jgTok) return; // sem sessão JG, o href padrão vai funcionar
+    ev.preventDefault();
+    abrirSessaoJogo();
+  });
+
+  // Fechar iframe
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("#btn-fechar-iframe"); if (!b) return;
+    fecharIframe();
+  });
+
   function montarControles() {
     $("abas").innerHTML = M.MESAS.map(function (m) {
       return '<button class="aba" role="tab" type="button" data-mesa="' + m.id + '" aria-selected="' + (m === mesa) + '">' + esc(m.nome) + "</button>";
@@ -220,7 +380,7 @@
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-mesa]"); if (!b) return;
     mesa = M.MESAS.filter(function (m) { return m.id === b.dataset.mesa; })[0];
-    montarControles(); redesenhar();
+    montarControles(); redesenhar(); atualizarIframeMesa();
     if (b.classList.contains("mesa")) location.hash = "sinais";
   });
   $("estrategia").addEventListener("change", function () {
@@ -280,7 +440,40 @@
     var s = d.ativo;
     $("sinal").classList.toggle("vivo", !!s);
     $("sinal-mesa").textContent = mesa.nome + (mesa.provedor ? " · " + mesa.provedor : "");
-    $("btn-jogar").href = mesa.url || C.urlCasa || "#";
+    // Botão Jogar: se tiver token JG e gameId, abre via API; senão usa URL direta
+    var jgTok = ler(CHAVE_JG);
+    if (jgTok && mesa.gameId) {
+      $("btn-jogar").removeAttribute("href");
+      $("btn-jogar").onclick = function (ev) {
+        ev.preventDefault();
+        var btn = $("btn-jogar");
+        btn.setAttribute("aria-busy", "true");
+        btn.style.opacity = "0.6";
+        fetch("/api/jg?acao=jogar", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-jg-cookie": jgTok },
+          body: JSON.stringify({ gameId: mesa.gameId })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            btn.removeAttribute("aria-busy");
+            btn.style.opacity = "";
+            if (j && j.ok && j.url) {
+              window.open(j.url, "_blank", "noopener");
+            } else {
+              window.open(mesa.url || C.urlCasa || "https://jogouganhou.io", "_blank", "noopener");
+            }
+          })
+          .catch(function () {
+            btn.removeAttribute("aria-busy");
+            btn.style.opacity = "";
+            window.open(mesa.url || C.urlCasa || "https://jogouganhou.io", "_blank", "noopener");
+          });
+      };
+    } else {
+      $("btn-jogar").onclick = null;
+      $("btn-jogar").href = mesa.url || C.urlCasa || "#";
+    }
     $("btn-jogar-txt").textContent = "Jogar na " + mesa.nome;
     $("roda-sinal").innerHTML = rodaSvg({
       alvos: s ? s.alvos : null, ultimo: d.ultimos[0],
@@ -288,7 +481,39 @@
     });
     if (s) {
       $("estado-txt").textContent = "Entrada confirmada";
+      // badge ENTRADA
+      var badgeEl = document.getElementById('badge-entrada');
+      if (!badgeEl) {
+        badgeEl = document.createElement('div');
+        badgeEl.id = 'badge-entrada';
+        badgeEl.className = 'sinal-badge-entrada';
+        badgeEl.innerHTML = '<span class="dot"></span> ENTRADA';
+        var sinalInfo = document.querySelector('.sinal-info');
+        if (sinalInfo) sinalInfo.insertBefore(badgeEl, sinalInfo.firstChild);
+      }
+      badgeEl.style.display = 'inline-flex';
+      // linha de protecao
+      var protEl = document.getElementById('sinal-prot');
+      if (!protEl) {
+        protEl = document.createElement('p');
+        protEl.id = 'sinal-prot';
+        protEl.className = 'sinal-protecao';
+        var sinalInfo2 = document.querySelector('.sinal-info');
+        var fichasEl = document.getElementById('fichas');
+        if (sinalInfo2 && fichasEl) sinalInfo2.insertBefore(protEl, fichasEl);
+      }
+      var prot = (s.protecao || (typeof estrategia !== 'undefined' && estrategia.protecao) || '');
+      protEl.textContent = prot ? 'Proteção: ' + prot : '';
+      protEl.style.display = prot ? '' : 'none';
       $("motivo").textContent = s.motivo.charAt(0).toUpperCase() + s.motivo.slice(1) + ".";
+      // caixa APOSTAR EM (estilo Realeza)
+      var caixaEl = document.getElementById('caixa-apostar');
+      var caixaNums = document.getElementById('caixa-apostar-nums');
+      if (caixaEl && caixaNums) {
+        var numeros = s.aposta || s.alvos || [];
+        caixaNums.textContent = numeros.join(', ');
+        caixaEl.style.display = 'block';
+      }
       $("fichas").innerHTML = s.aposta
         ? s.aposta.map(function (t) { return '<span class="aposta">' + esc(t) + "</span>"; }).join("")
         : s.alvos.map(function (n) { return ficha(n, "g"); }).join("");
@@ -296,7 +521,13 @@
       $("qtd-fichas").textContent = (s.aposta || s.alvos).length;
     } else {
       $("estado-txt").textContent = "Analisando a mesa";
+      var badgeEl2 = document.getElementById('badge-entrada');
+      if (badgeEl2) badgeEl2.style.display = 'none';
+      var protEl2 = document.getElementById('sinal-prot');
+      if (protEl2) protEl2.style.display = 'none';
       $("motivo").textContent = estrategia.descricao;
+      var caixaEl2 = document.getElementById('caixa-apostar');
+      if (caixaEl2) caixaEl2.style.display = 'none';
       $("fichas").innerHTML = '<span class="vazio">Os números da entrada aparecem aqui quando o sinal sair.</span>';
       $("tentativa").textContent = "–"; $("qtd-fichas").textContent = "–";
     }
@@ -341,12 +572,23 @@
       desenharInicio(todas);
       desenharSinais(todas.filter(function (x) { return x.mesa === mesa; })[0].dados);
     }
-    // Contagem regressiva (modo simulação)
+    // Contagem regressiva
     var d = M.analisar(mesa, estrategia, agora);
     if (!d.modoReal) {
       var falta = (r + 2) * M.PERIODO - agora;
       $("contagem").textContent = Math.ceil(falta / 1000) + "s";
       $("barra").style.width = (100 - (falta / M.PERIODO) * 100) + "%";
+    } else if (ultimoFim > 0) {
+      // Modo real: mostra countdown até o próximo ciclo SSE
+      var decorrido = agora - ultimoFim;
+      var faltaSSE = INTERVALO_SSE - decorrido;
+      if (faltaSSE > 0) {
+        $("contagem").textContent = Math.ceil(faltaSSE / 1000) + "s";
+        $("barra").style.width = ((faltaSSE / INTERVALO_SSE) * 100) + "%";
+      } else {
+        $("contagem").textContent = "⟳";
+        $("barra").style.width = "100%";
+      }
     } else {
       $("contagem").textContent = "AO VIVO";
       $("barra").style.width = "0%";
@@ -354,6 +596,47 @@
   }
 
   /* ---------- Abrir ---------- */
+  function buscarUsuarioJG(tok) {
+    fetch("/api/jg?acao=me", { headers: { "x-jg-cookie": tok } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) return;
+        var u = j.usuario || {};
+        if ($("perfil-nome")) $("perfil-nome").textContent = u.name || u.nome || $("perfil-nome").textContent;
+        if ($("perfil-email")) $("perfil-email").textContent = u.email || "";
+        if ($("perfil-avatar") && (u.avatar || u.photo)) $("perfil-avatar").src = u.avatar || u.photo;
+      })
+      .catch(function () {});
+  }
+
+  function buscarCarteiraJG(tok) {
+    fetch("/api/jg?acao=carteira", { headers: { "x-jg-cookie": tok } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) return;
+        var c = j.carteira || {};
+        var saldo = parseFloat(c.balance ?? c.saldo ?? 0);
+        var bonus = parseFloat(c.bonus ?? c.bonus_balance ?? 0);
+        var moeda = c.currency || c.moeda || "BRL";
+        var fmt = function (v) { return "R$ " + v.toFixed(2).replace(".", ","); };
+        // Sidebar saldo
+        if ($("saldo-valor")) $("saldo-valor").textContent = fmt(saldo);
+        if ($("saldo-linha")) $("saldo-linha").hidden = false;
+        // Painel carteira no perfil
+        if ($("cw-saldo")) $("cw-saldo").textContent = fmt(saldo);
+        if ($("cw-bonus")) $("cw-bonus").textContent = fmt(bonus);
+        if ($("cw-moeda")) $("cw-moeda").textContent = moeda;
+        if ($("painel-carteira")) $("painel-carteira").hidden = false;
+        // Links de depósito
+        var urlDep = c.deposit_url || c.url_deposito || "https://jogouganhou.io/depositar";
+        [$("btn-depositar"), $("btn-depositar2")].forEach(function (el) {
+          if (!el) return;
+          el.href = urlDep;
+        });
+      })
+      .catch(function () {});
+  }
+
   function abrirSala() {
     var s = ler(CHAVE);
     if (!s || !s.token || (s.expira && s.expira < Date.now())) { apagar(CHAVE); return; }
@@ -362,9 +645,12 @@
     $("nome").textContent = nome; $("heroi-nome").textContent = nome; $("perfil-nome").textContent = nome;
     $("avatar").textContent = $("perfil-avatar").textContent = nome.charAt(0).toUpperCase();
     $("perfil-acesso").textContent = s.demo ? "Acesso de demonstração." : "Cadastro ativo na sala de sinais.";
-    montarControles(); rotear(); atualizar();
+    montarControles(); rotear(); atualizar(); atualizarIframeMesa();
     intervaloTick = setInterval(atualizar, 500);
     conectarSSE();
+    // Restaurar dados JG se tiver token salvo
+    var jgTok = ler(CHAVE_JG);
+    if (jgTok) { buscarUsuarioJG(jgTok); buscarCarteiraJG(jgTok); }
   }
   abrirSala();
 })();

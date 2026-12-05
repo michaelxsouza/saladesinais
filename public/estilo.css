@@ -161,6 +161,40 @@ i[data-ico] svg{width:100%;height:100%}
 .aula-corpo p{color:var(--nevoa);font-size:14px}
 
 /* ---------- Sinais ---------- */
+/* Mesa ao vivo */
+/* Mesa ao vivo */
+.mesa-ao-vivo{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;margin-bottom:16px}
+.mesa-ao-vivo-topo{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--linha);font-weight:600;font-size:.85rem}
+.pulso-vivo{display:flex;align-items:center;gap:6px;color:#26fb6b;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.mesa-ao-vivo-topo span:nth-child(2){flex:1;color:var(--texto)}
+.mesa-ao-vivo-provedor{font-size:.75rem;font-weight:400;color:var(--nevoa);margin-left:auto}
+/* Banner clicável */
+.mav-banner{display:block;position:relative;overflow:hidden;text-decoration:none;cursor:pointer;min-height:120px;transition:filter .2s}
+.mav-banner:hover{filter:brightness(1.08)}
+/* Fundo decorativo */
+.mav-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0e1f17 0%,#0b0d0c 60%,#121a10 100%)}
+.mav-gradiente{position:absolute;inset:0;background:linear-gradient(90deg,#0b0d0cee 40%,transparent 100%)}
+.mav-roda{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:220px;height:220px;opacity:.55;animation:girar 24s linear infinite}
+@keyframes girar{to{transform:translateY(-50%) rotate(360deg)}}
+/* Conteúdo */
+.mav-corpo{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
+.mav-esq{display:flex;flex-direction:column;gap:6px}
+.mav-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#26fb6b;margin:0}
+.mav-titulo{font-family:var(--titulo);font-style:italic;font-weight:800;font-size:clamp(1.1rem,3vw,1.5rem);text-transform:uppercase;color:var(--texto);margin:0;line-height:1}
+.mav-sub{font-size:.78rem;color:var(--nevoa);margin:0}
+.mav-dir{flex-shrink:0}
+.mav-btn{display:inline-flex;align-items:center;gap:8px;background:#26fb6b;color:#0b0d0c;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:11px 20px;border-radius:10px;white-space:nowrap;transition:background .18s,transform .18s}
+.mav-banner:hover .mav-btn{background:#00d990;transform:scale(1.04)}
+.mav-banner[aria-busy=true]{pointer-events:none}
+.mav-banner[aria-busy=true] .mav-btn{opacity:.6}
+
+/* Iframe wrapper */
+.mav-iframe-wrap{position:relative;width:100%;background:#0b0d0c;display:block}
+.mav-iframe-wrap iframe{display:block;width:100%;border:0;height:clamp(320px,55vh,620px)}
+@media(max-width:600px){.mav-iframe-wrap iframe{height:clamp(240px,52vw,360px)}}
+.mav-fechar-btn{margin-left:auto;background:none;border:0;color:var(--nevoa);font-size:1rem;cursor:pointer;padding:6px 10px;border-radius:6px;transition:background .15s,color .15s}
+.mav-fechar-btn:hover{background:var(--linha);color:var(--texto)}
+
 .sinais-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .sinais-topo .titulo-tela{margin:0}
 .controles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -171,79 +205,33 @@ i[data-ico] svg{width:100%;height:100%}
 .seletor span{font-size:12px;color:var(--nevoa);letter-spacing:.08em;text-transform:uppercase}
 .seletor select{background:var(--painel);border:0;font-weight:600;padding:8px 6px;outline:none}
 
-.sinais-grade{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
-.coluna{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
-.sinal{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:24px;align-items:center;padding:26px;
-  background:radial-gradient(circle at 0% 50%,#123d2b,var(--painel) 60%)}
-.sinal.vivo{border-color:#26fb6b80;box-shadow:0 0 0 1px #26fb6b40,0 20px 50px -20px #26fb6b55}
-.estado{display:flex;align-items:center;gap:10px;font:italic 800 34px/1 var(--titulo);text-transform:uppercase;margin-bottom:8px}
-.pulso{width:12px;height:12px;border-radius:50%;background:var(--nevoa);flex:none}
-.vivo .pulso{background:var(--verde);animation:pulsar 1.2s infinite}
-.vivo .estado{color:var(--verde)}
-.motivo{color:var(--nevoa);margin-bottom:18px;min-height:24px}
-.fichas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;min-height:54px}
-.aposta{display:inline-flex;align-items:center;height:54px;padding:0 20px;border-radius:999px;background:var(--verde);color:#04180b;
-  font:italic 800 24px var(--titulo);text-transform:uppercase;box-shadow:0 6px 16px #0006}
-.aposta:last-child{background:#12915a;color:#fff}
-.fichas .vazio{color:#5f6b64;font-size:14px;align-self:center}
-.dados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
-.dados div{background:#0000002e;border:1px solid var(--linha);border-radius:12px;padding:10px;min-width:0}
-.dados dt{white-space:nowrap;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa)}
-.dados dd{white-space:nowrap;margin:2px 0 0;font:italic 800 22px/1.1 var(--titulo);font-variant-numeric:tabular-nums}
-.barra{height:4px;border-radius:4px;background:var(--painel2);overflow:hidden;margin-bottom:18px}
-.barra i{display:block;height:100%;width:0;background:var(--verde);transition:width .25s linear}
-.sinal .btn{width:100%}
+.tela-sinais-corpo{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(240px,.7fr) minmax(320px,1.2fr);
+  gap:16px;
+  align-items:start;
+}
+.col-sinal{display:flex;flex-direction:column;gap:16px;min-width:0}
+#bloco-mesa{position:sticky;top:16px;min-width:0}
+/* col 2 (placar+hist) */
+.tela-sinais-corpo > .coluna{display:flex;flex-direction:column;gap:16px;min-width:0}
 
-/* Pano: onde colocar as fichas */
-.pano-bloco{grid-column:1/-1;border-top:1px solid var(--linha);padding-top:20px}
-.pano{display:grid;grid-template-columns:1.1fr repeat(12,1fr) 1.1fr;grid-template-rows:repeat(3,44px) 40px;gap:3px;
-  padding:8px;border-radius:14px;background:#0a2a1d;border:1px solid #1d5a41}
-.cel{position:relative;display:grid;place-items:center;border-radius:6px;font:700 15px var(--corpo);color:#fff;
-  border:1px solid #ffffff1f;min-width:0;transition:opacity .2s}
-.cel.vermelho{background:var(--rubi)} .cel.preto{background:var(--preto)} .cel.verde{background:#12915a}
-.cel.grupo{background:#0f3a29;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cfe3d7}
-.cel.fora{opacity:.28}
-.cel.coberto{box-shadow:inset 0 0 0 2px #26fb6b99}
-.cel.ficha{box-shadow:inset 0 0 0 2px var(--ouro2);z-index:1}
-.cel.ultimo{outline:2px solid #fff;outline-offset:1px}
-.marca{position:absolute;right:-5px;top:-7px;width:18px;height:18px;border-radius:50%;
-  background:radial-gradient(circle,#fff 0 26%,var(--ouro) 28% 62%,#fff 64% 74%,var(--ouro) 76%);
-  border:1px solid #7a5a12;box-shadow:0 2px 5px #000a}
-.pano-legenda{color:var(--nevoa);font-size:14px;margin-top:10px}
-.ultimos{display:flex;gap:7px;overflow:auto;padding:5px}
-.ultimos .num:first-child{outline:2px solid var(--texto);outline-offset:2px;margin-right:6px}
-.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.placar div{background:var(--painel2);border-radius:12px;padding:14px 6px}
-.placar strong{display:block;font:italic 800 40px/1 var(--titulo)}
-.placar span{color:var(--nevoa);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.hist{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
-.hist li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--linha);font-size:14px}
-.hist li:first-child{border-top:0;padding-top:0}
-.hist time{color:var(--nevoa);font-variant-numeric:tabular-nums;width:42px;flex:none}
-.hist .alvos{flex:1;min-width:0;color:var(--nevoa);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hist .alvos b{color:var(--texto)}
-.hist .vazio{color:var(--nevoa)}
-.som{display:flex;align-items:center;gap:8px;color:var(--nevoa);font-size:14px;cursor:pointer;padding:0 4px}
-.som input{accent-color:var(--verde);width:16px;height:16px}
+/* No card sinal dentro do layout 3-col: layout vertical, sem a roda lateral */
+@media (min-width:1081px){
+  .col-sinal .sinal{
+    grid-template-columns:1fr;
+    padding:22px;
+    gap:14px;
+  }
+  .col-sinal .sinal-roda{display:none}
+  .col-sinal .pano-bloco{grid-column:1/-1}
+  .col-sinal .dados{grid-template-columns:repeat(3,1fr)}
+  .col-sinal .sinal .btn{width:100%}
+}
 
-/* ---------- Perfil ---------- */
-.perfil{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:640px}
-.perfil div{flex:1;min-width:160px}
-.perfil strong{font:italic 800 28px/1 var(--titulo);text-transform:uppercase}
-
-/* ---------- Modal e aviso ---------- */
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#000c}
-.modal-caixa{width:min(960px,100%);background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
-.modal-topo{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px}
-.modal-video{aspect-ratio:16/9;background:#000}
-.modal-video iframe{width:100%;height:100%;border:0;display:block}
-.aviso{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:60;background:var(--texto);color:var(--tinta);
-  padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 10px 30px #000a;max-width:calc(100vw - 32px)}
-
-/* ---------- Celular ---------- */
-.inferior{display:none}
 @media (max-width:1080px){
-  .sinais-grade{grid-template-columns:1fr}
+  .tela-sinais-corpo{grid-template-columns:1fr}
+  #bloco-mesa{position:static}
 }
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
@@ -403,3 +391,80 @@ i[data-ico] svg{width:100%;height:100%}
 .aula{display:flex;flex-direction:column}
 .aula-capa{flex:none;width:100%}
 .aula-corpo{flex:1}
+
+
+/* ---- Contador de online ---- */
+.online-contador{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
+  color:var(--nevoa);margin-top:8px;letter-spacing:.02em}
+.online-bolinha{display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--verde);box-shadow:0 0 0 0 #26fb6b80;
+  animation:pulso-online 2s ease-in-out infinite}
+@keyframes pulso-online{
+  0%{box-shadow:0 0 0 0 #26fb6b80}
+  50%{box-shadow:0 0 0 7px #26fb6b00}
+  100%{box-shadow:0 0 0 0 #26fb6b00}
+}
+
+/* ---- Pulsante AO VIVO (já existia .pulso-vivo, agora .pulso anima melhor) ---- */
+.pulso-vivo .pulso{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verde);
+  margin-right:4px;animation:pulso-vivo 1.8s ease-in-out infinite;vertical-align:middle}
+@keyframes pulso-vivo{
+  0%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.7)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* ---- Badge ENTRADA dentro do card sinal ---- */
+.sinal-badge-entrada{display:inline-flex;align-items:center;gap:6px;
+  background:#26fb6b18;border:1px solid #26fb6b55;border-radius:8px;
+  padding:5px 11px;font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--verde);margin-bottom:10px}
+.sinal-badge-entrada .dot{width:7px;height:7px;border-radius:50%;background:var(--verde);
+  animation:pulso-vivo 1.8s ease-in-out infinite}
+
+/* ---- Linha de protecao dentro do card ---- */
+.sinal-protecao{font-size:12px;font-weight:600;color:var(--nevoa);letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:8px;padding:5px 10px;
+  background:var(--painel2);border-radius:8px;border-left:3px solid var(--ouro)}
+
+
+/* No modo lado-a-lado, o sinal vira layout vertical (sem a roda ao lado) */
+@media (min-width:1081px){
+  .ordem-sinais .sinal{
+    grid-template-columns:1fr;
+    padding:22px;
+    gap:16px;
+  }
+  .ordem-sinais .sinal-roda{display:none} /* esconde cilindro — foco nos números */
+  .ordem-sinais .pano-bloco{grid-column:1/-1}
+  .ordem-sinais .dados{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Caixa "APOSTAR EM" com números grandes */
+.caixa-apostar{
+  background:var(--painel2);
+  border:1px solid var(--linha);
+  border-radius:14px;
+  padding:14px 18px;
+  margin-bottom:14px;
+}
+.caixa-apostar-label{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--nevoa);margin-bottom:8px;display:block;
+}
+.caixa-apostar-nums{
+  font-family:var(--titulo);font-style:italic;font-weight:800;
+  font-size:clamp(22px,3vw,32px);line-height:1.1;color:var(--texto);
+  word-break:break-word;
+}
+
+/* Proteção com ícone escudo */
+.sinal-protecao{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--nevoa);
+  margin-bottom:10px;
+}
+.sinal-protecao::before{
+  content:"🛡";font-size:14px;flex:none;
+}
+
