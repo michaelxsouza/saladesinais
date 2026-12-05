@@ -256,10 +256,14 @@
     var iframe = $("mav-iframe");
     var banner = $("btn-abrir-mesa");
     var fecharBtn = $("btn-fechar-iframe");
+    var loginJg = $("mav-login-jg");
+    var rodape = document.querySelector(".sc-mesa-rodape");
     if (!wrap || !iframe) return;
     iframe.src = url;
     wrap.hidden = false;
     banner.hidden = true;
+    if (loginJg) loginJg.hidden = true;
+    if (rodape) rodape.hidden = true;
     if (fecharBtn) fecharBtn.hidden = false;
     jgSessionId = sessionId;
     // Ping a cada 4 min (antes do limite de 5 min do servidor)
@@ -290,11 +294,13 @@
     var iframe = $("mav-iframe");
     var banner = $("btn-abrir-mesa");
     var fecharBtn = $("btn-fechar-iframe");
+    var rodape = document.querySelector(".sc-mesa-rodape");
     clearInterval(pingInterval);
     jgSessionId = null;
     if (iframe) iframe.src = "";
     if (wrap) wrap.hidden = true;
     if (banner) banner.hidden = false;
+    if (rodape) rodape.hidden = false;
     if (fecharBtn) fecharBtn.hidden = true;
   }
 
