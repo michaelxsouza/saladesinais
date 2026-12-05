@@ -1434,3 +1434,115 @@ i[data-ico] svg{width:100%;height:100%}
   animation:pulsar 1.4s ease-in-out infinite;
   box-shadow:0 0 0 0 #26fb6b80;
 }
+
+/* ========================================================
+   FIX: sc-analisando — wrap quando card estreito
+   ======================================================== */
+.sc-analisando{
+  flex-wrap:wrap;
+}
+.sc-analisando-textos{
+  flex:1;min-width:120px;
+}
+.sc-analisando-badge{
+  flex-shrink:0;
+}
+
+/* ========================================================
+   FIX MOBILE: sala de sinais — mesa + cards acessíveis
+   ======================================================== */
+@media(max-width:760px){
+
+  /* Grade vira coluna: mesa PRIMEIRO no mobile */
+  .sala-grade{
+    flex-direction:column-reverse;
+  }
+
+  /* Coluna direita (mesa) fica visível e adaptada */
+  .sala-col-dir{
+    flex:none;
+    height:auto;
+    min-height:0;
+    display:block !important;
+  }
+
+  /* Iframe da mesa: altura generosa no mobile */
+  .sc-mesa-iframe-wrap{
+    height:280px;
+  }
+  .sc-mesa-iframe-wrap iframe{
+    height:280px;
+  }
+
+  /* Banner da mesa: mais compacto no mobile */
+  .mav-banner{
+    min-height:160px;
+  }
+  .mav-txt h2{
+    font-size:clamp(22px,7vw,34px) !important;
+  }
+
+  /* Card sinal: padding mais generoso, texto maior */
+  .sc-card{
+    padding:16px;
+  }
+  .sc-analisando{
+    padding:16px;
+    gap:12px;
+  }
+  .sc-analisando-label{
+    font-size:16px !important;
+  }
+
+  /* Placar2: 3 colunas funcionam bem no mobile */
+  .placar2-box strong{
+    font-size:28px;
+  }
+
+  /* Histórico: 1 coluna no mobile */
+  .hist li{
+    grid-template-columns:36px 1fr auto;
+    gap:6px;
+    padding:10px 10px;
+  }
+
+  /* Ultimos resultados: bolinhas menores para caber mais */
+  .ultimos .num{
+    width:30px;height:30px;font-size:11px;
+  }
+  .ultimos .num:first-child{
+    width:36px;height:36px;font-size:14px;
+  }
+
+  /* Topo da sala mais compacto */
+  .sala-topo{
+    padding:10px 14px;
+  }
+  .sala-titulo{
+    font-size:clamp(16px,5vw,22px);
+  }
+}
+
+/* Mobile pequeno (<400px) */
+@media(max-width:400px){
+  .sc-analisando{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .sc-analisando-badge{
+    margin-left:0;
+  }
+  .placar2{
+    grid-template-columns:1fr 1fr;
+  }
+  .placar2-box:last-child{
+    grid-column:1/-1;
+  }
+}
+
+/* FIX: sc-analisando nunca trunca texto */
+.sc-analisando-label{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:unset !important;
+}
