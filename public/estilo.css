@@ -768,3 +768,221 @@ i[data-ico] svg{width:100%;height:100%}
   .sala-col-dir{flex:none;height:420px;}
   .tela-sinais-full{height:auto;overflow-y:auto;}
 }
+
+/* ============================================================
+   REFINAMENTO VISUAL — SALA DE SINAIS (profissional)
+   ============================================================ */
+
+/* -- TOPO DA SALA ------------------------------------------- */
+.sala-topo{
+  padding:14px 20px;
+  background:var(--painel);
+  border-bottom:1px solid var(--linha);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+  min-height:60px;
+}
+.sala-topo-esq{
+  display:flex;align-items:center;gap:14px;min-width:0;flex:1;
+}
+.sala-voltar{
+  display:grid;place-items:center;
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--nevoa);font-size:16px;cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.sala-voltar:hover{color:var(--texto);border-color:var(--verde);}
+.sala-titulo{
+  font:italic 800 clamp(17px,2vw,21px)/1 var(--titulo);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--texto);margin:0;
+}
+.sala-subtitulo-line{margin:4px 0 0;padding:0;}
+
+/* abas como chips horizontais */
+.abas-inline{
+  display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;
+  scrollbar-width:none;
+}
+.abas-inline::-webkit-scrollbar{display:none;}
+.abas-inline [role="tab"]{
+  font:600 11px/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;border-radius:99px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--nevoa);cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.abas-inline [role="tab"][aria-selected="true"],
+.abas-inline [role="tab"].ativa{
+  background:#26fb6b18;border-color:#26fb6b50;color:var(--verde);
+}
+
+.sala-topo-dir{
+  display:flex;align-items:center;gap:10px;flex:none;
+}
+.seletor-sm select{
+  font:600 12px/1 var(--corpo);
+  padding:6px 28px 6px 10px;
+  border-radius:8px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--texto);
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  cursor:pointer;
+}
+.badge-ao-vivo{
+  display:flex;align-items:center;gap:6px;
+  font:700 11px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--verde);
+  background:#26fb6b14;border:1px solid #26fb6b40;
+  padding:6px 12px;border-radius:99px;
+  white-space:nowrap;
+}
+.pulso{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--verde);flex:none;
+  animation:pulsar 2s infinite;
+}
+
+/* -- CARD SINAL -------------------------------------------- */
+.sc-card{
+  padding:18px 16px 16px;
+  border-bottom:1px solid var(--linha);
+  background:var(--painel);
+}
+.sc-topo{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.sc-provedor{
+  font:700 10px/1 var(--corpo);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--verde);
+  background:#26fb6b14;border:1px solid #26fb6b30;
+  padding:4px 9px;border-radius:6px;flex:none;
+}
+.sc-mesa-txt{
+  font:600 13px/1.2 var(--corpo);color:var(--nevoa);flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sc-badge-estado{
+  font:700 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 11px;border-radius:99px;
+  background:var(--painel2);border:1px solid var(--linha);color:var(--nevoa);
+  white-space:nowrap;flex:none;
+}
+.sc-badge-estado.entrada{
+  background:#26fb6b20;border-color:#26fb6b50;color:var(--verde);
+}
+
+/* Estado analisando — mais presença visual */
+.sc-analisando{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:20px 10px 16px;
+  font-size:12px;color:var(--nevoa);
+}
+.sc-analisando::before{
+  content:"◎";
+  font-size:28px;color:var(--linha);
+  animation:pulsar 2.5s infinite;
+}
+.sc-analisando-label{
+  font:italic 700 13px/1 var(--titulo);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--nevoa);
+}
+
+/* -- MONITORAMENTO ----------------------------------------- */
+.sc-monitor{
+  padding:14px 16px;
+  border-bottom:1px solid var(--linha);
+  background:var(--painel);
+}
+.sc-monitor-topo{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.sc-h3{
+  font:italic 700 11px/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--nevoa);margin:0;
+}
+.sc-monitor-badge{
+  font:700 10px/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--verde);background:#26fb6b14;border:1px solid #26fb6b30;
+  border-radius:99px;padding:4px 9px;
+}
+.sc-monitor-nums{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+/* número em cima, label em baixo — bloco empilhado */
+.sc-monitor-nums > div{
+  background:var(--painel2);border:1px solid var(--linha);border-radius:12px;
+  padding:12px 12px 10px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.sc-monitor-num{
+  font:italic 800 clamp(22px,2.5vw,28px)/1 var(--titulo);
+  color:var(--texto);
+  display:block;
+}
+.sc-monitor-label{
+  font:600 10px/1 var(--corpo);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--nevoa);
+  display:block;
+}
+.sc-monitor-rodape{font-size:11px;color:var(--nevoa);margin-top:8px;text-align:center}
+
+/* -- PLACAR ------------------------------------------------- */
+.sala-col-esq .placar,
+.sala-col-esq [class*="placar"]{
+  padding:14px 16px;
+  border-bottom:1px solid var(--linha);
+}
+/* aumenta os números do placar */
+#p-green,#p-red{
+  font:italic 800 clamp(26px,3vw,34px)/1 var(--titulo);
+}
+#p-taxa{
+  font:italic 800 clamp(20px,2.2vw,26px)/1 var(--titulo);
+}
+
+/* -- HISTÓRICO: selos mais bonitos -------------------------- */
+.hist{padding:14px 16px;}
+.hist ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+.hist li{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 10px;
+  background:var(--painel2);border:1px solid var(--linha);border-radius:10px;
+  font-size:12px;
+}
+/* selo GREEN */
+.hist .selo.verde,
+.hist .selo[data-cor="verde"],
+.hist .selo.green{
+  font:700 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:6px;
+  background:#26fb6b20;border:1px solid #26fb6b50;color:var(--verde);
+  white-space:nowrap;flex:none;
+}
+/* selo RED */
+.hist .selo.rubi,
+.hist .selo[data-cor="rubi"],
+.hist .selo.red{
+  font:700 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:6px;
+  background:#d5303b20;border:1px solid #d5303b50;color:var(--rubi);
+  white-space:nowrap;flex:none;
+}
+/* selo EM JOGO */
+.hist .selo.em-jogo,
+.hist .selo[data-cor="ouro"]{
+  font:700 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:6px;
+  background:#e2b34a20;border:1px solid #e2b34a50;color:var(--ouro);
+  white-space:nowrap;flex:none;
+}
+
+/* -- sc-analisando-cnt ------------------------------------- */
+.sc-analisando-cnt{
+  font-size:12px;color:var(--nevoa);text-align:center;
+  padding-top:4px;
+}
