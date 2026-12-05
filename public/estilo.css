@@ -1316,3 +1316,121 @@ i[data-ico] svg{width:100%;height:100%}
   background-size:40px 40px;
   opacity:.3;
 }
+
+/* ========================================================
+   REDESIGN: sc-analisando — pill horizontal elegante
+   ======================================================== */
+.sc-analisando{
+  display:flex;flex-direction:row;align-items:center;
+  gap:14px;padding:14px 18px;text-align:left;
+  background:linear-gradient(135deg,#0e1510 0%,#131c16 100%);
+  border:1px solid #26fb6b22;
+  border-radius:14px;
+  box-shadow:0 0 0 1px #26fb6b08, 0 4px 20px #00000040, inset 0 1px 0 #26fb6b10;
+  position:relative;overflow:hidden;
+}
+.sc-analisando::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 20% 50%, #26fb6b06 0%, transparent 70%);
+  pointer-events:none;
+}
+.sc-radar{
+  color:var(--verde);opacity:.8;
+  flex:none;
+  filter:drop-shadow(0 0 6px #26fb6b50);
+}
+.sc-radar-sweep{
+  animation:radar-sweep 2s linear infinite;
+  transform-origin:20px 20px;
+  stroke:var(--verde) !important;
+  opacity:.9;
+}
+.sc-analisando-textos{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.sc-analisando-label{
+  font:italic 800 15px/1.1 var(--titulo) !important;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:#fff !important;
+}
+.sc-analisando-desc{
+  font:400 11px/1.4 var(--corpo);
+  color:var(--nevoa);opacity:.8;
+  max-width:none;
+}
+.sc-analisando-badge{
+  margin-left:auto;flex:none;
+  display:flex;align-items:center;gap:5px;
+  font:600 10px/1 var(--corpo);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--verde);
+  background:#26fb6b12;
+  border:1px solid #26fb6b30;
+  border-radius:99px;
+  padding:4px 10px 4px 6px;
+}
+.sc-analisando-badge::before{
+  content:"";display:block;width:6px;height:6px;border-radius:50%;
+  background:var(--verde);
+  animation:pulsar 1.4s ease-in-out infinite;
+  box-shadow:0 0 0 0 #26fb6b80;
+}
+
+/* ========================================================
+   REDESIGN: sc-analisando — pill horizontal elegante
+   ======================================================== */
+.sc-analisando{
+  display:flex;flex-direction:row;align-items:center;
+  gap:14px;padding:14px 18px;text-align:left;
+  background:linear-gradient(135deg,#0e1510 0%,#131c16 100%);
+  border:1px solid #26fb6b22;
+  border-radius:14px;
+  box-shadow:0 0 0 1px #26fb6b08, 0 4px 20px #00000040, inset 0 1px 0 #26fb6b10;
+  position:relative;overflow:hidden;
+}
+.sc-analisando::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 20% 50%, #26fb6b06 0%, transparent 70%);
+  pointer-events:none;
+}
+.sc-radar{
+  color:var(--verde);opacity:.8;
+  flex:none;
+  filter:drop-shadow(0 0 6px #26fb6b50);
+}
+.sc-radar-sweep{
+  animation:radar-sweep 2s linear infinite;
+  transform-origin:20px 20px;
+  stroke:var(--verde) !important;
+  opacity:.9;
+}
+.sc-analisando-textos{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.sc-analisando-label{
+  font:italic 800 15px/1.1 var(--titulo) !important;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:#fff !important;
+}
+.sc-analisando-desc{
+  font:400 11px/1.4 var(--corpo);
+  color:var(--nevoa);opacity:.8;
+  max-width:none;
+}
+.sc-analisando-badge{
+  margin-left:auto;flex:none;
+  display:flex;align-items:center;gap:5px;
+  font:600 10px/1 var(--corpo);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--verde);
+  background:#26fb6b12;
+  border:1px solid #26fb6b30;
+  border-radius:99px;
+  padding:4px 10px 4px 6px;
+}
+.sc-analisando-badge::before{
+  content:"";display:block;width:6px;height:6px;border-radius:50%;
+  background:var(--verde);
+  animation:pulsar 1.4s ease-in-out infinite;
+  box-shadow:0 0 0 0 #26fb6b80;
+}
