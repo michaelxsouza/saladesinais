@@ -1573,3 +1573,38 @@ i[data-ico] svg{width:100%;height:100%}
     flex:1;
   }
 }
+
+/* ========================================================
+   FIX CRÍTICO: mav-banner — restaura position:relative
+   e mav-bg position:absolute que foram perdidos
+   ======================================================== */
+.mav-banner{
+  position:relative !important;
+  overflow:hidden !important;
+  display:block !important;
+}
+.mav-bg{
+  position:absolute !important;
+  inset:0 !important;
+}
+.mav-gradiente{
+  position:absolute !important;
+  inset:0 !important;
+  background:linear-gradient(90deg,#0b0d0cee 35%,transparent 100%) !important;
+  z-index:1;
+}
+.mav-roda{
+  position:absolute !important;
+  right:-40px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:220px !important;
+  height:220px !important;
+  opacity:.55 !important;
+  animation:girar 24s linear infinite !important;
+  z-index:0;
+}
+.mav-corpo{
+  position:relative;
+  z-index:2;
+}
