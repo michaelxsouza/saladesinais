@@ -309,8 +309,13 @@
     if (!jgTok || !mesa) return;
     var banner = $("btn-abrir-mesa");
     var btnTxt = $("mav-btn-txt");
+    var loginJg = $("mav-login-jg");
+    var rodape = document.querySelector(".sc-mesa-rodape");
+    // Esconde imediatamente o banner e o rodapé enquanto carrega
+    if (banner) banner.hidden = true;
+    if (loginJg) loginJg.hidden = true;
+    if (rodape) rodape.hidden = true;
     if (btnTxt) btnTxt.textContent = "Abrindo mesa…";
-    if (banner) banner.setAttribute("aria-busy", "true");
     fetch("/api/jg?acao=jogar", {
       method: "POST",
       headers: { "content-type": "application/json", "x-jg-cookie": jgTok },
@@ -322,6 +327,9 @@
         if (j && j.ok && j.url) {
           abrirIframe(j.url, j.sessionId);
         } else if (j && j.mensagem) {
+          // Erro: mostra banner de volta
+          if (banner) banner.hidden = false;
+          if (rodape) rodape.hidden = false;
           if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
           avisar(j.mensagem);
           // 401 = sessão JG expirou, precisa logar de novo
@@ -329,13 +337,16 @@
             apagar(CHAVE_JG);
           }
         } else {
+          if (banner) banner.hidden = false;
+          if (rodape) rodape.hidden = false;
           if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
         }
       })
       .catch(function () {
-        if (banner) banner.removeAttribute("aria-busy");
+        // Fallback: mostra banner de volta e abre URL direta
+        if (banner) banner.hidden = false;
+        if (rodape) rodape.hidden = false;
         if (btnTxt) btnTxt.textContent = "Abrir mesa ↗";
-        // Fallback: abre a URL direta em nova aba
         window.open(mesa.url || C.urlCasa || "https://jogouganhou.io", "_blank", "noopener");
       });
   }
