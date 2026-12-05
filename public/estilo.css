@@ -1787,3 +1787,23 @@ i[data-ico] svg{width:100%;height:100%}
     font-weight:600;
   }
 }
+
+/* ========================================================
+   MOBILE — iframe aberto: esconde título, mantém só o nome da mesa
+   ======================================================== */
+@media(max-width:760px){
+  /* Quando iframe está aberto: oculta "SALA DE SINAIS" */
+  .sala-topo.iframe-aberto .sala-titulo{
+    display:none;
+  }
+  /* Aba selecionada fica maior e mais legível no topo */
+  .sala-topo.iframe-aberto #abas.abas-inline [role="tab"][aria-selected="true"],
+  .sala-topo.iframe-aberto #abas.abas-inline [role="tab"].ativa{
+    font-size:12px;
+    padding:5px 12px;
+  }
+  /* Oculta abas não selecionadas quando iframe aberto (não faz sentido trocar mesa pelo header) */
+  .sala-topo.iframe-aberto #abas.abas-inline [role="tab"]:not([aria-selected="true"]):not(.ativa){
+    display:none;
+  }
+}
