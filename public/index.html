@@ -249,6 +249,37 @@
 
 
       </div><!-- /tela-sinais-corpo -->
+    </section>
+
+    <!-- PERFIL -->
+    <section class="tela" id="tela-perfil" hidden>
+      <div class="titulo-tela"><p class="sobretitulo">Conta</p><h1>Perfil</h1></div>
+      <article class="painel perfil">
+        <span class="avatar grande" id="perfil-avatar">A</span>
+        <div><strong id="perfil-nome">Aluno</strong><p class="apoio" id="perfil-acesso">Acesso pela conta da Jogou Ganhou.</p></div>
+        <button class="btn contorno" id="sair2" type="button">Sair da sala</button>
+      </article>
+    </section>
+
+    <footer class="rodape">+18. Sinais são sugestões de entrada e não garantem ganho: cada giro é independente. Jogue com responsabilidade e só com o que pode perder.</footer>
+  </div>
+
+  <nav class="inferior" aria-label="Principal">
+    <a href="#inicio" data-rota="inicio"><i data-ico="casa"></i>Início</a>
+    <a href="#aulas" data-rota="aulas"><i data-ico="aula"></i>Aulas</a>
+    <a href="#sinais" data-rota="sinais"><i data-ico="raio"></i>Sinais</a>
+    <a href="#perfil" data-rota="perfil"><i data-ico="pessoa"></i>Perfil</a>
+  </nav>
+</div>
+
+<!-- Aula (vídeo) -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-topo"><strong id="modal-titulo"></strong><button class="icone-btn" id="modal-fechar" type="button" aria-label="Fechar aula">✕</button></div>
+    <div class="modal-video" id="modal-video"></div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" hidden></div>
 
 <script src="config.js"></script>
 <script src="motor.js"></script>
