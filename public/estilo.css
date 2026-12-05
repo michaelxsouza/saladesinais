@@ -1728,3 +1728,62 @@ i[data-ico] svg{width:100%;height:100%}
     padding:16px;
   }
 }
+
+/* ========================================================
+   MOBILE — topo compacto: oculta sc-mesa-topo, mostra ✕ na sala-topo
+   ======================================================== */
+@media(max-width:760px){
+  /* Oculta o segundo header (mesa) — info já está na sala-topo */
+  .sc-mesa-topo{
+    display:none !important;
+  }
+
+  /* Botão ✕ na sala-topo (só mobile) */
+  .sala-fechar-mobile{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.12);
+    border:none;
+    border-radius:6px;
+    color:var(--texto);
+    font-size:16px;
+    width:32px;
+    height:32px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .sala-fechar-mobile:hover{
+    background:rgba(255,255,255,.22);
+  }
+
+  /* Enquanto o iframe não estiver aberto, o botão fica hidden via JS */
+  /* Quando estiver aberto, sala-topo mostra: ← | Roleta Brasileira | Números ▼ | ✕ */
+
+  /* Esconde dropdown Números e badge AO VIVO quando o iframe estiver aberto (classe via JS) */
+  .sala-topo.iframe-aberto .estr-drop,
+  .sala-topo.iframe-aberto #sala-ao-vivo-badge{
+    display:none;
+  }
+
+  /* Mesa sinal mobile abaixo do sala-topo (espaço para números de aposta) */
+  .mesa-sinal-mobile:not([hidden]){
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    background:var(--fundo-card);
+    border-bottom:1px solid var(--linha);
+    font-size:13px;
+  }
+  .mesa-sinal-label{
+    color:var(--texto-fraco);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .mesa-sinal-nums{
+    color:var(--texto);
+    font-weight:600;
+  }
+}

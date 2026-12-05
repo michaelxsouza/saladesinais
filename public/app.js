@@ -265,6 +265,11 @@
     if (loginJg) loginJg.hidden = true;
     if (rodape) rodape.hidden = true;
     if (fecharBtn) fecharBtn.hidden = false;
+    // Mobile: botão fechar na sala-topo + classe para ocultar Números/AO VIVO
+    var fecharMobile = $("btn-fechar-mobile");
+    if (fecharMobile) fecharMobile.hidden = false;
+    var salaTopo = document.querySelector(".sala-topo");
+    if (salaTopo) salaTopo.classList.add("iframe-aberto");
     jgSessionId = sessionId;
     // Ping a cada 4 min (antes do limite de 5 min do servidor)
     clearInterval(pingInterval);
@@ -302,6 +307,11 @@
     if (banner) banner.hidden = false;
     if (rodape) rodape.hidden = false;
     if (fecharBtn) fecharBtn.hidden = true;
+    // Mobile: esconde botão fechar e restaura sala-topo
+    var fecharMobile = $("btn-fechar-mobile");
+    if (fecharMobile) fecharMobile.hidden = true;
+    var salaTopo = document.querySelector(".sala-topo");
+    if (salaTopo) salaTopo.classList.remove("iframe-aberto");
   }
 
   function abrirSessaoJogo() {
@@ -420,9 +430,9 @@
     abrirSessaoJogo();
   });
 
-  // Fechar iframe
+  // Fechar iframe (botão do sc-mesa-topo no desktop e botão mobile na sala-topo)
   document.addEventListener("click", function (ev) {
-    var b = ev.target.closest("#btn-fechar-iframe"); if (!b) return;
+    var b = ev.target.closest("#btn-fechar-iframe, #btn-fechar-mobile"); if (!b) return;
     fecharIframe();
   });
 

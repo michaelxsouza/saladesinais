@@ -120,7 +120,9 @@
           </div>
           <!-- select hidden mantido para compatibilidade com app.js -->
           <select id="estrategia" hidden></select>
-          <span class="badge-ao-vivo"><i class="pulso"></i> AO VIVO</span>
+          <span class="badge-ao-vivo" id="sala-ao-vivo-badge"><i class="pulso"></i> AO VIVO</span>
+          <!-- Botão fechar mesa: aparece só no mobile quando iframe está aberto -->
+          <button class="sala-fechar-mobile" id="btn-fechar-mobile" type="button" aria-label="Fechar mesa" hidden>✕</button>
         </div>
       </header>
 
@@ -234,6 +236,11 @@
               <span class="badge-ao-vivo"><i class="pulso"></i> AO VIVO</span>
               <button class="sc-mesa-btn-icon" title="Fechar" id="btn-fechar-iframe" type="button" aria-label="Fechar mesa" hidden>✕</button>
             </div>
+          </div>
+          <!-- BARRA DE SINAL MOBILE: aparece só no mobile quando há números para apostar -->
+          <div class="mesa-sinal-mobile" id="mesa-sinal-mobile" hidden>
+            <span class="mesa-sinal-label">APOSTAR EM</span>
+            <span class="mesa-sinal-nums" id="mesa-sinal-nums">–</span>
           </div>
 
           <!-- IFRAME -->
