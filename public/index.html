@@ -97,158 +97,201 @@
     </section>
 
     <!-- SINAIS -->
-    <section class="tela" id="tela-sinais" hidden>
-      <div class="sinais-topo">
-        <div class="titulo-tela">
-          <p class="sobretitulo">Ao vivo</p>
-          <h1>Sinais</h1>
-          <p class="online-contador"><span class="online-bolinha"></span><span id="online-num">247</span> alunos online agora</p>
+    <section class="tela tela-sinais-full" id="tela-sinais" hidden>
+      <!-- TOPO DA SALA -->
+      <header class="sala-topo">
+        <div class="sala-topo-esq">
+          <button class="sala-voltar" onclick="location.hash='#inicio'" aria-label="Voltar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div>
+            <h1 class="sala-titulo" id="sala-titulo-txt">Sala de sinais</h1>
+            <p class="sala-subtitulo-line">
+              <span id="abas" class="abas-inline" role="tablist" aria-label="Mesas"></span>
+            </p>
+          </div>
         </div>
-        <div class="controles">
-          <div class="abas" id="abas" role="tablist" aria-label="Mesas"></div>
-          <label class="seletor"><span>Estratégia</span><select id="estrategia"></select></label>
+        <div class="sala-topo-dir">
+          <label class="seletor seletor-sm"><select id="estrategia"></select></label>
+          <span class="badge-ao-vivo"><i class="pulso"></i> AO VIVO</span>
         </div>
-      </div>
+      </header>
 
-      <!-- Grade: sinal | placar | mesa -->
-      <div class="tela-sinais-corpo">
+      <!-- GRADE 2 COLUNAS -->
+      <div class="sala-grade">
 
-        <!-- COLUNA 1: SINAL -->
-        <div class="col-sinal">
-          <article class="painel sinal" id="sinal" aria-live="polite">
-            <div class="sinal-roda" id="roda-sinal"></div>
-            <div class="sinal-info">
-              <p class="sobretitulo" id="sinal-mesa"></p>
-              <p class="estado"><i class="pulso"></i><span id="estado-txt">Analisando a mesa</span></p>
-              <p class="motivo" id="motivo"></p>
-              <div class="caixa-apostar" id="caixa-apostar" style="display:none">
-                <span class="caixa-apostar-label">Apostar em</span>
-                <div class="caixa-apostar-nums" id="caixa-apostar-nums"></div>
-              </div>
-              <div class="fichas" id="fichas"></div>
-              <dl class="dados">
-                <div><dt>Tentativa</dt><dd id="tentativa">–</dd></div>
-                <div><dt>Fichas</dt><dd id="qtd-fichas">–</dd></div>
-                <div><dt>Giro em</dt><dd id="contagem">–</dd></div>
-              </dl>
-              <div class="barra"><i id="barra"></i></div>
-              <a class="btn verde" id="btn-jogar" target="_blank" rel="noopener"><i data-ico="tocar"></i><span id="btn-jogar-txt">Jogar agora</span></a>
+        <!-- COLUNA ESQUERDA -->
+        <div class="sala-col-esq">
+
+          <!-- CARD SINAL -->
+          <article class="sc-card" id="sinal" aria-live="polite">
+            <div class="sc-topo">
+              <span class="sc-provedor" id="sinal-mesa">Roulette Macao</span>
+              <span class="sc-badge-estado t-verde" id="sc-badge-estado">● ENTRADA</span>
             </div>
-            <div class="pano-bloco">
-              <h3 id="pano-titulo">Onde marcar</h3>
-              <div class="pano" id="pano" role="img" aria-labelledby="pano-titulo"></div>
-              <p class="pano-legenda" id="pano-legenda"></p>
+            <div class="sc-apostar" id="caixa-apostar" style="display:none">
+              <p class="sc-apostar-label">APOSTAR EM</p>
+              <p class="sc-apostar-nums" id="caixa-apostar-nums"></p>
+            </div>
+            <div class="sc-analisando" id="sc-analisando">
+              <p class="sc-estado-txt"><i class="pulso"></i><span id="estado-txt">Analisando a mesa</span></p>
+              <p class="sc-motivo" id="motivo"></p>
+            </div>
+            <div class="sc-extra" id="sc-extra" style="display:none">
+              <p class="sc-protecao"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1 L12 3.5 L12 7C12 10 9 12 6.5 12C4 12 1 10 1 7L1 3.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg> <span id="sc-protecao-txt">Proteção: 2ª Dúzia + 0</span></p>
+              <p class="sc-confirma" id="motivo-entrada">Entrada confirmada — apostar nos números sugeridos</p>
+            </div>
+            <div class="barra sc-barra" id="sc-barra-wrap" style="display:none"><i id="barra"></i></div>
+            <dl class="dados sc-dados" id="sc-dados" style="display:none">
+              <div><dt>Tentativa</dt><dd id="tentativa">–</dd></div>
+              <div><dt>Fichas</dt><dd id="qtd-fichas">–</dd></div>
+              <div><dt>Giro em</dt><dd id="contagem">–</dd></div>
+            </dl>
+            <div class="fichas" id="fichas" style="display:none"></div>
+            <a class="btn verde sc-btn-jogar" id="btn-jogar" target="_blank" rel="noopener" style="display:none">
+              <i data-ico="tocar"></i><span id="btn-jogar-txt">Jogar agora</span>
+            </a>
+            <p class="sc-analisando-cnt" id="sc-analisando-cnt" hidden></p>
+          </article>
+
+          <!-- MONITORAMENTO -->
+          <article class="sc-card sc-monitor">
+            <div class="sc-monitor-topo">
+              <span class="sc-monitor-label">MONITORAMENTO</span>
+              <span class="sc-monitor-badge"><i class="pulso"></i> SINAIS DE IA</span>
+            </div>
+            <div class="sc-monitor-nums">
+              <div><strong id="sc-roletas-cnt">0</strong><span>Roletas</span></div>
+              <div><strong class="t-ouro" id="sc-em-analise">0</strong><span>Em análise</span></div>
+            </div>
+            <div class="sc-monitor-rodape">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="4" width="2" height="7" rx="1" fill="currentColor" opacity=".5"/><rect x="5" y="2" width="2" height="9" rx="1" fill="currentColor" opacity=".75"/><rect x="9" y="0" width="2" height="11" rx="1" fill="currentColor"/></svg>
+              Leitura contínua das rodadas
             </div>
           </article>
 
-          <article class="painel">
-            <h3>Últimos resultados</h3>
-            <div class="ultimos" id="ultimos"></div>
-          </article>
-        </div>
-
-        <!-- COLUNA 2: PLACAR + HISTÓRICO -->
-        <div class="coluna">
-          <article class="painel">
-            <h3>Placar de hoje</h3>
+          <!-- PLACAR -->
+          <article class="sc-card">
+            <h3 class="sc-h3">Placar de hoje</h3>
             <div class="placar">
               <div><strong class="t-verde" id="p-green">0</strong><span>Green</span></div>
               <div><strong class="t-rubi" id="p-red">0</strong><span>Red</span></div>
               <div><strong id="p-taxa">–</strong><span>Acerto</span></div>
             </div>
           </article>
-          <article class="painel">
-            <h3>Sinais de hoje</h3>
+
+          <!-- HISTÓRICO -->
+          <article class="sc-card">
+            <h3 class="sc-h3">Sinais de hoje</h3>
             <ul class="hist" id="hist"></ul>
+            <label class="som"><input type="checkbox" id="som"> Som ao sair sinal</label>
           </article>
-          <label class="som"><input type="checkbox" id="som"> Avisar com som quando sair sinal</label>
-        </div>
 
-        <!-- COLUNA 3: MESA AO VIVO -->
-      <!-- MESA AO VIVO -->
-      <div class="mesa-ao-vivo" id="bloco-mesa">
-        <div class="mesa-ao-vivo-topo">
-          <span class="pulso-vivo"><i class="pulso"></i> Ao vivo</span>
-          <span id="mesa-ao-vivo-nome">Roleta Brasileira Live</span>
-          <span class="mesa-ao-vivo-provedor">Playtech Live</span>
-          <button class="mav-fechar-btn" id="btn-fechar-iframe" type="button" aria-label="Fechar mesa" hidden>✕</button>
-        </div>
-        <!-- IFRAME (oculto até sessão ser criada) -->
-        <div class="mav-iframe-wrap" id="mav-iframe-wrap" hidden>
-          <iframe id="mav-iframe"
-            allow="autoplay; clipboard-write; encrypted-media; screen-wake-lock"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Mesa ao vivo"></iframe>
-        </div>
-        <!-- BANNER (exibido enquanto não há sessão ativa) -->
-        <a class="mav-banner" id="btn-abrir-mesa" href="https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" target="_blank" rel="noopener">
-          <div class="mav-bg" aria-hidden="true">
-            <div class="mav-roda">
-              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="100" cy="100" r="96" fill="none" stroke="#26fb6b22" stroke-width="1.5"/>
-                <circle cx="100" cy="100" r="78" fill="none" stroke="#26fb6b18" stroke-width="1"/>
-                <circle cx="100" cy="100" r="60" fill="none" stroke="#26fb6b14" stroke-width="1"/>
-                <g font-family="'Barlow Condensed',sans-serif" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central">
-                  <text transform="rotate(0 100 100) translate(100 8)" fill="#d5303b">0</text>
-                  <text transform="rotate(9.73 100 100) translate(100 8)" fill="#f4f6f3">32</text>
-                  <text transform="rotate(19.46 100 100) translate(100 8)" fill="#d5303b">15</text>
-                  <text transform="rotate(29.19 100 100) translate(100 8)" fill="#f4f6f3">19</text>
-                  <text transform="rotate(38.92 100 100) translate(100 8)" fill="#d5303b">4</text>
-                  <text transform="rotate(48.65 100 100) translate(100 8)" fill="#f4f6f3">21</text>
-                  <text transform="rotate(58.38 100 100) translate(100 8)" fill="#d5303b">2</text>
-                  <text transform="rotate(68.11 100 100) translate(100 8)" fill="#f4f6f3">25</text>
-                  <text transform="rotate(77.84 100 100) translate(100 8)" fill="#d5303b">17</text>
-                  <text transform="rotate(87.57 100 100) translate(100 8)" fill="#f4f6f3">34</text>
-                  <text transform="rotate(97.3 100 100) translate(100 8)" fill="#d5303b">6</text>
-                  <text transform="rotate(107.03 100 100) translate(100 8)" fill="#f4f6f3">27</text>
-                  <text transform="rotate(116.76 100 100) translate(100 8)" fill="#d5303b">13</text>
-                  <text transform="rotate(126.49 100 100) translate(100 8)" fill="#f4f6f3">36</text>
-                  <text transform="rotate(136.22 100 100) translate(100 8)" fill="#d5303b">11</text>
-                  <text transform="rotate(145.95 100 100) translate(100 8)" fill="#f4f6f3">30</text>
-                  <text transform="rotate(155.68 100 100) translate(100 8)" fill="#d5303b">8</text>
-                  <text transform="rotate(165.41 100 100) translate(100 8)" fill="#f4f6f3">23</text>
-                  <text transform="rotate(175.14 100 100) translate(100 8)" fill="#d5303b">10</text>
-                  <text transform="rotate(184.87 100 100) translate(100 8)" fill="#f4f6f3">5</text>
-                  <text transform="rotate(194.6 100 100) translate(100 8)" fill="#d5303b">24</text>
-                  <text transform="rotate(204.33 100 100) translate(100 8)" fill="#f4f6f3">16</text>
-                  <text transform="rotate(214.06 100 100) translate(100 8)" fill="#d5303b">33</text>
-                  <text transform="rotate(223.79 100 100) translate(100 8)" fill="#f4f6f3">1</text>
-                  <text transform="rotate(233.52 100 100) translate(100 8)" fill="#d5303b">20</text>
-                  <text transform="rotate(243.25 100 100) translate(100 8)" fill="#f4f6f3">14</text>
-                  <text transform="rotate(252.98 100 100) translate(100 8)" fill="#d5303b">31</text>
-                  <text transform="rotate(262.71 100 100) translate(100 8)" fill="#f4f6f3">9</text>
-                  <text transform="rotate(272.44 100 100) translate(100 8)" fill="#d5303b">22</text>
-                  <text transform="rotate(282.17 100 100) translate(100 8)" fill="#f4f6f3">18</text>
-                  <text transform="rotate(291.9 100 100) translate(100 8)" fill="#d5303b">29</text>
-                  <text transform="rotate(301.63 100 100) translate(100 8)" fill="#f4f6f3">7</text>
-                  <text transform="rotate(311.36 100 100) translate(100 8)" fill="#d5303b">28</text>
-                  <text transform="rotate(321.09 100 100) translate(100 8)" fill="#f4f6f3">12</text>
-                  <text transform="rotate(330.82 100 100) translate(100 8)" fill="#d5303b">35</text>
-                  <text transform="rotate(340.55 100 100) translate(100 8)" fill="#f4f6f3">3</text>
-                  <text transform="rotate(350.28 100 100) translate(100 8)" fill="#d5303b">26</text>
-                </g>
-                <circle cx="100" cy="100" r="40" fill="#0b0d0c" stroke="#26fb6b22" stroke-width="1"/>
-                <circle cx="100" cy="100" r="10" fill="#26fb6b" opacity=".2"/>
-              </svg>
+          <!-- ÚLTIMOS RESULTADOS -->
+          <article class="sc-card">
+            <h3 class="sc-h3">Últimos resultados</h3>
+            <div class="ultimos" id="ultimos"></div>
+          </article>
+
+        </div><!-- /sala-col-esq -->
+
+        <!-- COLUNA DIREITA: MESA AO VIVO -->
+        <div class="sala-col-dir" id="bloco-mesa">
+
+          <!-- TOPO DA MESA -->
+          <div class="sc-mesa-topo">
+            <div class="sc-mesa-topo-esq">
+              <span class="sc-mesa-provedor-badge" id="mesa-ao-vivo-nome-provedor">PRAGMATIC</span>
+              <span class="sc-mesa-nome" id="mesa-ao-vivo-nome">Roleta Brasileira Live</span>
             </div>
-            <div class="mav-gradiente"></div>
-          </div>
-          <div class="mav-corpo">
-            <div class="mav-esq">
-              <p class="mav-label">Mesa ao vivo</p>
-              <p class="mav-titulo" id="mesa-ao-vivo-label">Roleta Brasileira Live</p>
-              <p class="mav-sub">Playtech Live · Jogou Ganhou</p>
-            </div>
-            <div class="mav-dir">
-              <span class="mav-btn" id="mav-btn-txt">Abrir mesa ↗</span>
+            <div class="sc-mesa-topo-dir">
+              <span class="badge-ao-vivo"><i class="pulso"></i> AO VIVO</span>
+              <button class="sc-mesa-btn-icon" title="Fechar" id="btn-fechar-iframe" type="button" aria-label="Fechar mesa" hidden>✕</button>
             </div>
           </div>
-        </a>
-      </div>
 
+          <!-- IFRAME -->
+          <div class="sc-mesa-iframe-wrap" id="mav-iframe-wrap" hidden>
+            <iframe id="mav-iframe"
+              allow="autoplay; clipboard-write; encrypted-media; screen-wake-lock"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Mesa ao vivo"></iframe>
+          </div>
 
-      </div><!-- /tela-sinais-corpo -->
+          <!-- BANNER -->
+          <a class="mav-banner" id="btn-abrir-mesa" href="https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" target="_blank" rel="noopener">
+            <div class="mav-bg" aria-hidden="true">
+              <div class="mav-roda">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="96" fill="none" stroke="#26fb6b22" stroke-width="1.5"/>
+                  <circle cx="100" cy="100" r="78" fill="none" stroke="#26fb6b18" stroke-width="1"/>
+                  <circle cx="100" cy="100" r="60" fill="none" stroke="#26fb6b14" stroke-width="1"/>
+                  <g font-family="'Barlow Condensed',sans-serif" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                    <text transform="rotate(0 100 100) translate(100 8)" fill="#d5303b">0</text>
+                    <text transform="rotate(9.73 100 100) translate(100 8)" fill="#f4f6f3">32</text>
+                    <text transform="rotate(19.46 100 100) translate(100 8)" fill="#d5303b">15</text>
+                    <text transform="rotate(29.19 100 100) translate(100 8)" fill="#f4f6f3">19</text>
+                    <text transform="rotate(38.92 100 100) translate(100 8)" fill="#d5303b">4</text>
+                    <text transform="rotate(48.65 100 100) translate(100 8)" fill="#f4f6f3">21</text>
+                    <text transform="rotate(58.38 100 100) translate(100 8)" fill="#d5303b">2</text>
+                    <text transform="rotate(68.11 100 100) translate(100 8)" fill="#f4f6f3">25</text>
+                    <text transform="rotate(77.84 100 100) translate(100 8)" fill="#d5303b">17</text>
+                    <text transform="rotate(87.57 100 100) translate(100 8)" fill="#f4f6f3">34</text>
+                    <text transform="rotate(97.3 100 100) translate(100 8)" fill="#d5303b">6</text>
+                    <text transform="rotate(107.03 100 100) translate(100 8)" fill="#f4f6f3">27</text>
+                    <text transform="rotate(116.76 100 100) translate(100 8)" fill="#d5303b">13</text>
+                    <text transform="rotate(126.49 100 100) translate(100 8)" fill="#f4f6f3">36</text>
+                    <text transform="rotate(136.22 100 100) translate(100 8)" fill="#d5303b">11</text>
+                    <text transform="rotate(145.95 100 100) translate(100 8)" fill="#f4f6f3">30</text>
+                    <text transform="rotate(155.68 100 100) translate(100 8)" fill="#d5303b">8</text>
+                    <text transform="rotate(165.41 100 100) translate(100 8)" fill="#f4f6f3">23</text>
+                    <text transform="rotate(175.14 100 100) translate(100 8)" fill="#d5303b">10</text>
+                    <text transform="rotate(184.87 100 100) translate(100 8)" fill="#f4f6f3">5</text>
+                    <text transform="rotate(194.6 100 100) translate(100 8)" fill="#d5303b">24</text>
+                    <text transform="rotate(204.33 100 100) translate(100 8)" fill="#f4f6f3">16</text>
+                    <text transform="rotate(214.06 100 100) translate(100 8)" fill="#d5303b">33</text>
+                    <text transform="rotate(223.79 100 100) translate(100 8)" fill="#f4f6f3">1</text>
+                    <text transform="rotate(233.52 100 100) translate(100 8)" fill="#d5303b">20</text>
+                    <text transform="rotate(243.25 100 100) translate(100 8)" fill="#f4f6f3">14</text>
+                    <text transform="rotate(252.98 100 100) translate(100 8)" fill="#d5303b">31</text>
+                    <text transform="rotate(262.71 100 100) translate(100 8)" fill="#f4f6f3">9</text>
+                    <text transform="rotate(272.44 100 100) translate(100 8)" fill="#d5303b">22</text>
+                    <text transform="rotate(282.17 100 100) translate(100 8)" fill="#f4f6f3">18</text>
+                    <text transform="rotate(291.9 100 100) translate(100 8)" fill="#d5303b">29</text>
+                    <text transform="rotate(301.63 100 100) translate(100 8)" fill="#f4f6f3">7</text>
+                    <text transform="rotate(311.36 100 100) translate(100 8)" fill="#d5303b">28</text>
+                    <text transform="rotate(321.09 100 100) translate(100 8)" fill="#f4f6f3">12</text>
+                    <text transform="rotate(330.82 100 100) translate(100 8)" fill="#d5303b">35</text>
+                    <text transform="rotate(340.55 100 100) translate(100 8)" fill="#f4f6f3">3</text>
+                    <text transform="rotate(350.28 100 100) translate(100 8)" fill="#d5303b">26</text>
+                  </g>
+                  <circle cx="100" cy="100" r="40" fill="#0b0d0c" stroke="#26fb6b22" stroke-width="1"/>
+                  <circle cx="100" cy="100" r="10" fill="#26fb6b" opacity=".2"/>
+                </svg>
+              </div>
+              <div class="mav-gradiente"></div>
+            </div>
+            <div class="mav-corpo">
+              <div class="mav-esq">
+                <p class="mav-label">Mesa ao vivo</p>
+                <p class="mav-titulo" id="mesa-ao-vivo-label">Roleta Brasileira Live</p>
+                <p class="mav-sub">Playtech Live · Jogou Ganhou</p>
+              </div>
+              <div class="mav-dir">
+                <span class="mav-btn" id="mav-btn-txt">Abrir mesa ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- RODAPÉ -->
+          <div class="sc-mesa-rodape">
+            <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 1 0 0 12A6 6 0 0 0 7 1Zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm0 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Jogo certificado e seguro</span>
+            <span class="online-contador"><i class="online-bolinha"></i><span id="online-num">247</span> online</span>
+          </div>
+
+        </div><!-- /sala-col-dir -->
+      </div><!-- /sala-grade -->
     </section>
 
     <!-- PERFIL -->

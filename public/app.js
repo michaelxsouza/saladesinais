@@ -474,39 +474,29 @@
       $("btn-jogar").onclick = null;
       $("btn-jogar").href = mesa.url || C.urlCasa || "#";
     }
-    $("btn-jogar-txt").textContent = "Jogar na " + mesa.nome;
-    $("roda-sinal").innerHTML = rodaSvg({
+    var btnJogarTxt = $("btn-jogar-txt"); if (btnJogarTxt) btnJogarTxt.textContent = "Jogar na " + mesa.nome;
+    var rodaEl = $("roda-sinal");
+    if (rodaEl) rodaEl.innerHTML = rodaSvg({
       alvos: s ? s.alvos : null, ultimo: d.ultimos[0],
       rotulo: s ? "Cilindro com a entrada: " + (s.aposta || s.alvos).join(", ") : "Cilindro, último número " + d.ultimos[0]
     });
     if (s) {
-      $("estado-txt").textContent = "Entrada confirmada";
-      // badge ENTRADA
-      var badgeEl = document.getElementById('badge-entrada');
-      if (!badgeEl) {
-        badgeEl = document.createElement('div');
-        badgeEl.id = 'badge-entrada';
-        badgeEl.className = 'sinal-badge-entrada';
-        badgeEl.innerHTML = '<span class="dot"></span> ENTRADA';
-        var sinalInfo = document.querySelector('.sinal-info');
-        if (sinalInfo) sinalInfo.insertBefore(badgeEl, sinalInfo.firstChild);
-      }
-      badgeEl.style.display = 'inline-flex';
-      // linha de protecao
-      var protEl = document.getElementById('sinal-prot');
-      if (!protEl) {
-        protEl = document.createElement('p');
-        protEl.id = 'sinal-prot';
-        protEl.className = 'sinal-protecao';
-        var sinalInfo2 = document.querySelector('.sinal-info');
-        var fichasEl = document.getElementById('fichas');
-        if (sinalInfo2 && fichasEl) sinalInfo2.insertBefore(protEl, fichasEl);
-      }
+      // --- Novo layout: mostrar bloco entrada, ocultar analisando ---
+      var scBadge = $("sc-badge-estado");
+      if (scBadge) { scBadge.textContent = "● ENTRADA"; scBadge.className = "sc-badge-estado entrada"; }
+      var scAnalisando = $("sc-analisando");
+      if (scAnalisando) scAnalisando.style.display = "none";
+      var scExtra = $("sc-extra");
+      if (scExtra) scExtra.style.display = "flex";
+      var scBarra = $("sc-barra-wrap");
+      if (scBarra) scBarra.style.display = "block";
+      var scDados = $("sc-dados");
+      if (scDados) scDados.style.display = "grid";
+      // proteção
       var prot = (s.protecao || (typeof estrategia !== 'undefined' && estrategia.protecao) || '');
-      protEl.textContent = prot ? 'Proteção: ' + prot : '';
-      protEl.style.display = prot ? '' : 'none';
-      $("motivo").textContent = s.motivo.charAt(0).toUpperCase() + s.motivo.slice(1) + ".";
-      // caixa APOSTAR EM (estilo Realeza)
+      var protTxt = $("sc-protecao-txt");
+      if (protTxt) protTxt.textContent = prot ? 'Proteção: ' + prot : '';
+      // caixa APOSTAR EM
       var caixaEl = document.getElementById('caixa-apostar');
       var caixaNums = document.getElementById('caixa-apostar-nums');
       if (caixaEl && caixaNums) {
@@ -514,25 +504,36 @@
         caixaNums.textContent = numeros.join(', ');
         caixaEl.style.display = 'block';
       }
-      $("fichas").innerHTML = s.aposta
-        ? s.aposta.map(function (t) { return '<span class="aposta">' + esc(t) + "</span>"; }).join("")
-        : s.alvos.map(function (n) { return ficha(n, "g"); }).join("");
+      var fichasEl = $("fichas");
+      if (fichasEl) {
+        fichasEl.style.display = 'flex';
+        fichasEl.innerHTML = s.aposta
+          ? s.aposta.map(function (t) { return '<span class="aposta">' + esc(t) + "</span>"; }).join("")
+          : s.alvos.map(function (n) { return ficha(n, "g"); }).join("");
+      }
       $("tentativa").textContent = s.tentativa + " de " + estrategia.tentativas;
       $("qtd-fichas").textContent = (s.aposta || s.alvos).length;
     } else {
-      $("estado-txt").textContent = "Analisando a mesa";
-      var badgeEl2 = document.getElementById('badge-entrada');
-      if (badgeEl2) badgeEl2.style.display = 'none';
-      var protEl2 = document.getElementById('sinal-prot');
-      if (protEl2) protEl2.style.display = 'none';
-      $("motivo").textContent = estrategia.descricao;
+      // --- Novo layout: mostrar analisando, ocultar entrada ---
+      var scBadge2 = $("sc-badge-estado");
+      if (scBadge2) { scBadge2.textContent = "⟳ ANALISANDO"; scBadge2.className = "sc-badge-estado"; }
+      var scAnalisando2 = $("sc-analisando");
+      if (scAnalisando2) scAnalisando2.style.display = "block";
+      var scExtra2 = $("sc-extra");
+      if (scExtra2) scExtra2.style.display = "none";
+      var scBarra2 = $("sc-barra-wrap");
+      if (scBarra2) scBarra2.style.display = "none";
+      var scDados2 = $("sc-dados");
+      if (scDados2) scDados2.style.display = "none";
       var caixaEl2 = document.getElementById('caixa-apostar');
       if (caixaEl2) caixaEl2.style.display = 'none';
-      $("fichas").innerHTML = '<span class="vazio">Os números da entrada aparecem aqui quando o sinal sair.</span>';
+      var fichasEl2 = $("fichas");
+      if (fichasEl2) fichasEl2.style.display = 'none';
+      $("motivo").textContent = estrategia.descricao;
       $("tentativa").textContent = "–"; $("qtd-fichas").textContent = "–";
     }
-    $("pano").innerHTML = panoHtml(s, d.ultimos[0]);
-    $("pano-legenda").textContent = panoLegenda(s);
+    var panoEl = $("pano"); if (panoEl) panoEl.innerHTML = panoHtml(s, d.ultimos[0]);
+    var panoLeg = $("pano-legenda"); if (panoLeg) panoLeg.textContent = panoLegenda(s);
     $("ultimos").innerHTML = d.ultimos.map(function (n) { return ficha(n); }).join("");
     $("p-green").textContent = d.placar.greens;
     $("p-red").textContent = d.placar.reds;
@@ -571,6 +572,11 @@
       var todas = M.MESAS.map(function (m) { return { mesa: m, dados: M.analisar(m, estrategia, agora) }; });
       desenharInicio(todas);
       desenharSinais(todas.filter(function (x) { return x.mesa === mesa; })[0].dados);
+      // Bloco monitoramento
+      var scRoletas = $("sc-roletas-cnt");
+      if (scRoletas) scRoletas.textContent = M.MESAS.length;
+      var scEmAnalise = $("sc-em-analise");
+      if (scEmAnalise) scEmAnalise.textContent = todas.filter(function (x) { return x.dados.ativo; }).length;
     }
     // Contagem regressiva
     var d = M.analisar(mesa, estrategia, agora);

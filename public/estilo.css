@@ -516,3 +516,255 @@ i[data-ico] svg{width:100%;height:100%}
   content:"🛡";font-size:14px;flex:none;
 }
 
+
+/* ================================================================
+   LAYOUT 2 COLUNAS — SALA DE SINAIS REDESIGN
+   ================================================================ */
+
+/* Tela full-height */
+.tela-sinais-full{
+  display:flex;flex-direction:column;
+  height:100dvh;min-height:0;
+  padding:0;overflow:hidden;
+}
+
+/* Topo da sala */
+.sala-topo{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:var(--painel);
+  border-bottom:1px solid var(--linha);
+  flex:none;
+}
+.sala-voltar{
+  display:grid;place-items:center;
+  width:36px;height:36px;border-radius:10px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--texto);font-size:16px;text-decoration:none;flex:none;
+  cursor:pointer;
+}
+.sala-titulo{flex:1;min-width:0}
+.sala-titulo h1{
+  font:italic 800 clamp(16px,2vw,20px)/1.1 var(--titulo);
+  text-transform:uppercase;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sala-subtitulo-line{
+  display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;
+}
+.abas-inline{
+  display:flex;gap:4px;
+}
+.abas-inline button{
+  font:600 11px/1 var(--corpo);
+  padding:3px 10px;border-radius:99px;
+  background:transparent;border:1px solid var(--linha);
+  color:var(--nevoa);cursor:pointer;transition:.15s;
+}
+.abas-inline button.ativa{
+  background:var(--verde);border-color:var(--verde);color:#000;
+}
+.seletor-sm{
+  font:600 11px/1 var(--corpo);
+  padding:4px 8px;border-radius:8px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--nevoa);cursor:pointer;
+}
+.badge-ao-vivo{
+  display:inline-flex;align-items:center;gap:5px;
+  font:700 10px/1 var(--corpo);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--verde);
+  background:#26fb6b18;border:1px solid #26fb6b40;
+  border-radius:99px;padding:4px 10px;
+}
+.badge-ao-vivo .pulso{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--verde);flex:none;animation:pulsar 1.4s infinite;
+}
+
+/* Grade 2 colunas */
+.sala-grade{
+  display:flex;flex:1;min-height:0;overflow:hidden;
+}
+.sala-col-esq{
+  width:380px;flex:none;
+  display:flex;flex-direction:column;gap:0;
+  overflow-y:auto;
+  border-right:1px solid var(--linha);
+  scrollbar-width:thin;scrollbar-color:var(--linha) transparent;
+}
+.sala-col-dir{
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  background:var(--painel);
+}
+
+/* ---- CARD SINAL COMPACTO (coluna esquerda) ---- */
+.sc-card{
+  padding:16px;
+  border-bottom:1px solid var(--linha);
+  background:var(--painel);
+}
+.sc-topo{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+}
+.sc-provedor{
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--verde);
+}
+.sc-mesa-txt{
+  font-size:13px;font-weight:600;color:var(--nevoa);flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sc-badge-estado{
+  font:700 10px/1 var(--corpo);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;
+  background:var(--painel2);border:1px solid var(--linha);color:var(--nevoa);
+}
+.sc-badge-estado.entrada{
+  background:#26fb6b20;border-color:#26fb6b50;color:var(--verde);
+}
+
+/* Estado analisando */
+.sc-analisando{
+  text-align:center;padding:16px 8px;
+  font-size:13px;color:var(--nevoa);font-style:italic;
+}
+
+/* Estado com entrada confirmada */
+.sc-extra{display:flex;flex-direction:column;gap:10px;}
+
+.sc-apostar{
+  background:var(--painel2);border:1px solid var(--linha);
+  border-radius:12px;padding:12px 14px;
+}
+.sc-apostar-label{
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--nevoa);margin-bottom:6px;display:block;
+}
+.sc-apostar-nums{
+  font:italic 800 clamp(22px,2.6vw,30px)/1.1 var(--titulo);
+  color:var(--texto);word-break:break-word;
+}
+.sc-estado-txt{
+  font:italic 800 15px/1 var(--titulo);text-transform:uppercase;
+  color:var(--verde);display:flex;align-items:center;gap:7px;
+}
+.sc-motivo{font-size:12px;color:var(--nevoa);line-height:1.4}
+.sc-protecao{
+  font-size:12px;font-weight:600;color:var(--nevoa);
+  display:flex;align-items:center;gap:6px;
+}
+.sc-protecao::before{content:"🛡";font-size:13px}
+
+.sc-barra{height:3px;background:var(--painel2);border-radius:99px;overflow:hidden;}
+.sc-barra i{display:block;height:100%;background:var(--verde);border-radius:99px;transition:width .9s linear;width:0}
+
+.sc-dados{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+}
+.sc-dados div{
+  background:var(--painel2);border:1px solid var(--linha);
+  border-radius:10px;padding:8px 10px;text-align:center;
+}
+.sc-dados dt{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa);margin-bottom:3px}
+.sc-dados dd{margin:0;font:italic 800 clamp(17px,1.8vw,22px)/1 var(--titulo);color:var(--texto)}
+
+.sc-btn-jogar{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px;border-radius:12px;
+  font:italic 800 15px/1 var(--titulo);text-transform:uppercase;
+  background:var(--verde);color:#000;text-decoration:none;
+  border:none;cursor:pointer;transition:opacity .15s;
+}
+.sc-btn-jogar:hover{opacity:.85}
+.sc-analisando-cnt{font-size:12px;color:var(--nevoa);text-align:center}
+
+/* ---- BLOCO MONITORAMENTO ---- */
+.sc-monitor{
+  padding:14px 16px;
+  border-bottom:1px solid var(--linha);
+  background:var(--painel);
+}
+.sc-monitor-topo{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.sc-h3{
+  font:italic 700 12px/1 var(--titulo);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--nevoa);margin:0;
+}
+.sc-monitor-badge{
+  font:700 10px/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--verde);background:#26fb6b18;border:1px solid #26fb6b30;
+  border-radius:99px;padding:3px 8px;
+}
+.sc-monitor-nums{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.sc-monitor-nums > div{
+  background:var(--painel2);border:1px solid var(--linha);border-radius:10px;
+  padding:10px 12px;
+}
+.sc-monitor-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa);margin-bottom:4px}
+.sc-monitor-num{font:italic 800 clamp(20px,2.2vw,26px)/1 var(--titulo);color:var(--texto)}
+.sc-monitor-rodape{font-size:11px;color:var(--nevoa);margin-top:8px;text-align:center}
+
+/* Placar e hist na coluna esq compactos */
+.sala-col-esq .painel{
+  border-radius:0;border-left:none;border-right:none;
+  border-top:none;border-bottom:1px solid var(--linha);
+}
+.sala-col-esq .painel:last-child{border-bottom:none}
+
+/* ---- COLUNA DIREITA: MESA ---- */
+.sc-mesa-topo{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  background:var(--painel);border-bottom:1px solid var(--linha);
+  flex:none;
+}
+.sc-mesa-topo-esq{display:flex;align-items:center;gap:10px;min-width:0;}
+.sc-mesa-provedor-badge{
+  font:700 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 8px;border-radius:6px;
+  background:var(--painel2);border:1px solid var(--linha);color:var(--verde);flex:none;
+}
+.sc-mesa-nome{
+  font-size:13px;font-weight:600;color:var(--texto);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sc-mesa-topo-dir{display:flex;align-items:center;gap:8px;flex:none;}
+.sc-mesa-btn-icon{
+  display:grid;place-items:center;
+  width:32px;height:32px;border-radius:8px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--nevoa);font-size:14px;cursor:pointer;
+}
+.sc-mesa-iframe-wrap{
+  flex:1;min-height:0;overflow:hidden;
+}
+.sc-mesa-iframe-wrap iframe{
+  width:100%;height:100%;border:none;display:block;
+}
+.sc-mesa-rodape{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;
+  background:var(--painel);border-top:1px solid var(--linha);
+  font-size:11px;color:var(--nevoa);flex:none;
+  gap:12px;
+}
+.online-bolinha{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--verde);margin-right:4px;vertical-align:middle;
+  animation:pulsar 2s infinite;
+}
+
+/* ---- RESPONSIVO: mobile empilha ---- */
+@media(max-width:760px){
+  .sala-grade{flex-direction:column;}
+  .sala-col-esq{width:100%;border-right:none;border-bottom:1px solid var(--linha);overflow-y:visible;max-height:none;}
+  .sala-col-dir{flex:none;height:420px;}
+  .tela-sinais-full{height:auto;overflow-y:auto;}
+}
