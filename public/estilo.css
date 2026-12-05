@@ -1608,3 +1608,48 @@ i[data-ico] svg{width:100%;height:100%}
   position:relative;
   z-index:2;
 }
+
+/* ── Login JG inline na sala ── */
+.mav-login-jg{
+  background:var(--painel2);
+  border-radius:12px;
+  padding:20px 24px;
+  margin:0;
+}
+.mav-login-jg-titulo{
+  font:600 13px/1.4 var(--corpo);
+  color:var(--texto);
+  margin:0 0 14px;
+  opacity:.8;
+}
+.mav-login-jg-form{
+  display:flex;flex-direction:column;gap:10px;
+}
+.mav-login-jg-form input{
+  background:var(--painel);
+  border:1px solid var(--linha);
+  border-radius:8px;
+  padding:10px 14px;
+  font:14px/1 var(--corpo);
+  color:var(--texto);
+  outline:none;
+  transition:border-color .15s;
+}
+.mav-login-jg-form input:focus{border-color:var(--verde);}
+.mav-login-jg-form button{
+  background:var(--verde);
+  color:#0b0d0c;
+  border:none;
+  border-radius:8px;
+  padding:11px 16px;
+  font:700 13px/1 var(--corpo);
+  cursor:pointer;
+  transition:opacity .15s;
+}
+.mav-login-jg-form button:disabled{opacity:.5;cursor:not-allowed;}
+.mav-login-jg-erro{
+  font:13px/1.3 var(--corpo);
+  color:var(--rubi);
+  margin:4px 0 0;
+  min-height:18px;
+}

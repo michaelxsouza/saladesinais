@@ -338,6 +338,7 @@
     var linkBtn = $("btn-abrir-mesa");
     var nomeEl = $("mesa-ao-vivo-nome");
     var labelEl = $("mesa-ao-vivo-label");
+    var loginJg = $("mav-login-jg");
     if (!mesa) return;
     // Atualiza textos do banner
     if (nomeEl) nomeEl.textContent = mesa.nome;
@@ -348,10 +349,49 @@
     // Se tiver sessão JG ativa, abre o iframe automaticamente
     var jgTok = ler(CHAVE_JG);
     if (jgTok && !jgSessionId) {
-      // Fechar iframe anterior se mudou de mesa
+      if (loginJg) loginJg.hidden = true;
       fecharIframe();
       abrirSessaoJogo();
+    } else if (!jgTok) {
+      // Sem token JG: esconde banner e mostra form de login inline
+      if (linkBtn) linkBtn.hidden = true;
+      if (loginJg) loginJg.hidden = false;
     }
+  }
+
+  // Login JG inline (dentro da sala, sem redirecionar)
+  var formJgInline = $("form-jg-inline");
+  if (formJgInline) {
+    formJgInline.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = $("jg-email-inline") ? $("jg-email-inline").value.trim() : "";
+      var senha = $("jg-senha-inline") ? $("jg-senha-inline").value : "";
+      var erroEl = $("jg-erro-inline");
+      var btn = $("jg-btn-inline");
+      if (!email || !senha) return;
+      if (btn) { btn.disabled = true; btn.textContent = "Entrando…"; }
+      if (erroEl) erroEl.textContent = "";
+      fetch("/api/jg?acao=login", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: email, senha: senha }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (btn) { btn.disabled = false; btn.textContent = "Entrar e abrir mesa"; }
+          if (j && j.ok && j.cookie) {
+            gravar(CHAVE_JG, j.cookie);
+            var loginJg = $("mav-login-jg");
+            var linkBtn = $("btn-abrir-mesa");
+            if (loginJg) loginJg.hidden = true;
+            if (linkBtn) linkBtn.hidden = false;
+            abrirSessaoJogo();
+          } else {
+            if (erroEl) erroEl.textContent = (j && j.mensagem) || "E-mail ou senha incorretos.";
+          }
+        })
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = "Entrar e abrir mesa"; }
+          if (erroEl) erroEl.textContent = "Sem conexão. Tente de novo.";
+        });
+    });
   }
 
   // Clique no banner abre sessão (em vez de seguir o href)
