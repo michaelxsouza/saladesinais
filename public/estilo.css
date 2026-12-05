@@ -765,7 +765,8 @@ i[data-ico] svg{width:100%;height:100%}
 @media(max-width:760px){
   .sala-grade{flex-direction:column;}
   .sala-col-esq{width:100%;border-right:none;border-bottom:1px solid var(--linha);overflow-y:visible;max-height:none;}
-  .sala-col-dir{flex:none;height:420px;}
+  /* altura auto: o conteúdo (iframe ou banner) define a altura */
+  .sala-col-dir{flex:none;height:auto;min-height:0;}
   .tela-sinais-full{height:auto;overflow-y:auto;}
 }
 
@@ -1681,4 +1682,49 @@ i[data-ico] svg{width:100%;height:100%}
 .mav-banner[hidden],
 #btn-abrir-mesa[hidden] {
   display: none !important;
+}
+
+/* ========================================================
+   MELHORIAS MOBILE — layout mais fluido e usável
+   ======================================================== */
+@media(max-width:760px){
+
+  /* sala-col-dir: flex coluna para o topo/iframe/rodapé se empilharem */
+  .sala-col-dir{
+    display:flex !important;
+    flex-direction:column;
+  }
+
+  /* Iframe aberto: altura responsiva — aproveita mais a tela */
+  .sc-mesa-iframe-wrap:not([hidden]){
+    flex:none;
+    height:clamp(300px,55vh,520px);
+  }
+  .sc-mesa-iframe-wrap:not([hidden]) iframe{
+    height:100%;
+  }
+
+  /* Banner: altura mínima razoável no mobile, sem overflow */
+  .mav-banner{
+    min-height:180px;
+  }
+
+  /* Topo da mesa: fonte menor para caber em 390px */
+  .sc-mesa-nome{
+    font-size:13px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:160px;
+  }
+
+  /* Rodapé da mesa: esconde o texto longo, mantém o contador online */
+  .sc-mesa-rodape span:first-child{
+    display:none;
+  }
+
+  /* Login JG: padding menor no mobile */
+  .mav-login-jg{
+    padding:16px;
+  }
 }
