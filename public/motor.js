@@ -114,6 +114,26 @@
       descricao: "Duas colunas com o zero de proteção.",
       tentativas: 2,
       gatilho: function (h) { return duasDeTres(h, coluna, "coluna", "c"); }
+    },
+    {
+      id: "somasub",
+      nome: "Soma e subtração",
+      descricao: "Soma e diferença dos dois últimos números, com 1 vizinho de cada lado no cilindro.",
+      tentativas: 3,
+      gatilho: function (h) {
+        if (h.length < 2) return null;
+        var a = h[h.length - 1], b = h[h.length - 2];
+        // entra quando os dois últimos são diferentes, não são zero, caíram na mesma dúzia e têm a mesma paridade
+        if (a === 0 || b === 0 || a === b || duzia(a) !== duzia(b) || a % 2 !== b % 2) return null;
+        var soma = a + b; if (soma > 36) soma -= 36;
+        var dif = Math.abs(a - b);
+        var alvos = [];
+        vizinhos(soma, 1).concat(vizinhos(dif, 1)).forEach(function (n) { if (alvos.indexOf(n) < 0) alvos.push(n); });
+        return {
+          alvos: alvos,
+          motivo: b + " + " + a + " = " + soma + " e " + Math.max(a, b) + " − " + Math.min(a, b) + " = " + dif
+        };
+      }
     }
   ];
 
