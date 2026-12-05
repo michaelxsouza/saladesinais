@@ -69,8 +69,14 @@ i[data-ico] svg{width:100%;height:100%}
 
 /* ---------- Login ---------- */
 .login{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
-.login-arte{position:relative;background:radial-gradient(circle at 60% 50%,#16553a,var(--feltro) 45%,#07130e 85%);overflow:hidden}
-.login-arte .roda-gira{position:absolute;width:min(120vh,900px);right:-18%;top:50%;margin-top:calc(min(120vh,900px)/-2)}
+.login-arte{
+  position:relative;
+  background:
+    linear-gradient(to right, transparent 60%, #0b0d0c 100%),
+    url("img/mestre-roleta.png") center/cover no-repeat;
+  overflow:hidden;
+}
+.login-arte .roda-gira{position:absolute;width:min(120vh,900px);right:-18%;top:50%;margin-top:calc(min(120vh,900px)/-2);opacity:.08;mix-blend-mode:screen}
 .login-form{align-self:center;justify-self:center;width:100%;max-width:420px;padding:32px}
 .login-form .logo{display:block;width:260px;max-width:100%;height:auto;margin:0 0 26px}
 .login-form h1{font-size:40px;margin-bottom:12px}
@@ -302,7 +308,7 @@ i[data-ico] svg{width:100%;height:100%}
   .sinal-roda{max-width:250px;margin:0 auto;width:100%}
   .estado{font-size:28px}
   .login{grid-template-columns:1fr}
-  .login-arte{position:absolute;inset:0;opacity:.14}
+  .login-arte{position:absolute;inset:0;opacity:.25}
   .login-form{position:relative;padding:24px}
 }
 @media (prefers-reduced-motion:reduce){
