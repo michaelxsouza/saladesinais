@@ -1676,3 +1676,9 @@ i[data-ico] svg{width:100%;height:100%}
     min-height:0;
   }
 }
+
+/* ── Fix: !important no banner não pode sobrescrever [hidden] ── */
+.mav-banner[hidden],
+#btn-abrir-mesa[hidden] {
+  display: none !important;
+}
