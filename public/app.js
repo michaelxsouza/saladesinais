@@ -601,8 +601,8 @@
     $("hist").innerHTML = lista.length ? lista.map(function (x) {
       var selo = x.status === "green" ? "Green " + x.tentativa + "ª" : x.status === "red" ? "Red" : "Em jogo";
       var saiu = x.status === "ativo" ? "" : " → <b>" + x.numero + "</b>";
-      return "<li><time>" + hora(x.hora) + '</time><span class="alvos">' + (x.aposta ? x.aposta.join(" + ") : x.alvos.join(" · ")) + saiu +
-        '</span><span class="selo ' + x.status + '">' + selo + "</span></li>";
+      return '<li><time class="hist-hora">' + hora(x.hora) + '</time><span class="hist-nums alvos">' + (x.aposta ? x.aposta.join(" + ") : x.alvos.join(" · ")) + saiu +
+        '</span><span class="hist-selo selo ' + x.status + '">' + selo + "</span></li>";
     }).join("") : '<li class="vazio">Nenhum sinal ainda hoje nesta mesa.</li>';
 
     var id = s ? s.id : null;

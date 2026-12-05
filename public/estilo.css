@@ -1048,3 +1048,131 @@ i[data-ico] svg{width:100%;height:100%}
   color:var(--verde);
   font-weight:700;
 }
+
+/* ============================================================
+   POLIMENTO PROFISSIONAL — versão final
+   ============================================================ */
+
+/* -- Coluna esquerda mais estreita: iframe ganha espaço ------ */
+.sala-col-esq{width:320px;}
+
+/* -- TOPO: título + aba em linha única ----------------------- */
+.sala-titulo-bloco{
+  display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;
+}
+.sala-titulo{
+  font:italic 800 20px/1 var(--titulo);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--texto);margin:0;white-space:nowrap;
+}
+/* abas no topo — pills menores */
+#abas.abas-inline [role="tab"]{
+  font:600 10px/1 var(--corpo);letter-spacing:.1em;
+  padding:4px 10px;
+}
+
+/* -- CARD SINAL: analisando com radar ----------------------- */
+.sc-analisando{
+  display:flex;flex-direction:column;align-items:center;
+  gap:10px;padding:22px 12px 18px;text-align:center;
+}
+.sc-radar{
+  color:var(--verde);opacity:.5;
+}
+.sc-radar-sweep{
+  animation:radar-sweep 2s linear infinite;
+  transform-origin:20px 20px;
+}
+@keyframes radar-sweep{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.sc-analisando-label{
+  font:italic 700 13px/1.2 var(--titulo);
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--nevoa);
+}
+.sc-analisando-desc{
+  font:400 11px/1.5 var(--corpo);
+  color:var(--nevoa);opacity:.7;
+  max-width:220px;
+}
+
+/* -- PLACAR 2 ------------------------------------------------ */
+.placar2{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:10px;
+}
+.placar2-box{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:12px 8px 10px;
+  border-radius:12px;
+  background:var(--painel2);border:1px solid var(--linha);
+}
+.placar2-box strong{
+  font:italic 800 clamp(24px,2.8vw,32px)/1 var(--titulo);
+}
+.placar2-box span{
+  font:600 10px/1 var(--corpo);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--nevoa);
+}
+/* verde com borda e glow leve */
+.placar2-green{border-color:#26fb6b40;background:#26fb6b0d;}
+.placar2-green strong{color:var(--verde);}
+/* rubi */
+.placar2-red{border-color:#d5303b40;background:#d5303b0d;}
+.placar2-red strong{color:var(--rubi);}
+/* taxa — neutro */
+.placar2-taxa strong{color:var(--texto);}
+
+/* -- HISTÓRICO: linha mais polida --------------------------- */
+.hist{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:5px;}
+.hist li{
+  display:grid;
+  grid-template-columns:38px 1fr auto;
+  align-items:center;gap:8px;
+  padding:8px 10px;
+  background:var(--painel2);border:1px solid var(--linha);border-radius:10px;
+  font-size:12px;
+}
+/* hora */
+.hist li .hist-hora{
+  font:600 11px/1 var(--corpo);color:var(--nevoa);white-space:nowrap;
+}
+/* números */
+.hist li .hist-nums{
+  font:500 12px/1.4 var(--corpo);color:var(--texto);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* selo compacto */
+.hist li .hist-selo{
+  font:700 10px/1 var(--corpo);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;white-space:nowrap;flex:none;
+}
+.hist-selo.verde,.hist-selo.green{
+  background:#26fb6b20;border:1px solid #26fb6b50;color:var(--verde);
+}
+.hist-selo.rubi,.hist-selo.red{
+  background:#d5303b20;border:1px solid #d5303b50;color:var(--rubi);
+}
+.hist-selo.ouro,.hist-selo.em-jogo{
+  background:#e2b34a20;border:1px solid #e2b34a50;color:var(--ouro);
+}
+
+/* -- SEÇÃO sc-card: espaçamento consistente ----------------- */
+.sc-card{padding:14px 14px 12px;}
+.sc-h3{
+  font:italic 700 10px/1 var(--titulo);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--nevoa);margin:0 0 10px;
+}
+
+/* -- MONITORAMENTO: sc-monitor-label conflito com sc-h3 ----- */
+.sc-monitor-topo .sc-monitor-label{
+  font:italic 700 10px/1 var(--titulo);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--nevoa);margin:0;
+}
+
+/* -- Responsivo: ajusta coluna estreita --------------------- */
+@media(max-width:760px){
+  .sala-col-esq{width:100%;}
+}

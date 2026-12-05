@@ -104,11 +104,9 @@
           <button class="sala-voltar" onclick="location.hash='#inicio'" aria-label="Voltar">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div>
+          <div class="sala-titulo-bloco">
             <h1 class="sala-titulo" id="sala-titulo-txt">Sala de sinais</h1>
-            <p class="sala-subtitulo-line">
-              <span id="abas" class="abas-inline" role="tablist" aria-label="Mesas"></span>
-            </p>
+            <span id="abas" class="abas-inline" role="tablist" aria-label="Mesas"></span>
           </div>
         </div>
         <div class="sala-topo-dir">
@@ -143,8 +141,15 @@
               <p class="sc-apostar-nums" id="caixa-apostar-nums"></p>
             </div>
             <div class="sc-analisando" id="sc-analisando">
+              <svg class="sc-radar" viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2" opacity=".25"/>
+                <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+                <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+                <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                <line x1="20" y1="20" x2="20" y2="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform-origin="20 20" class="sc-radar-sweep"/>
+              </svg>
               <span class="sc-analisando-label" id="estado-txt">Analisando a mesa</span>
-              <span class="sc-analisando-cnt" id="motivo"></span>
+              <span class="sc-analisando-desc" id="motivo"></span>
             </div>
             <div class="sc-extra" id="sc-extra" style="display:none">
               <p class="sc-protecao"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1 L12 3.5 L12 7C12 10 9 12 6.5 12C4 12 1 10 1 7L1 3.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg> <span id="sc-protecao-txt">Proteção: 2ª Dúzia + 0</span></p>
@@ -182,10 +187,19 @@
           <!-- PLACAR -->
           <article class="sc-card">
             <h3 class="sc-h3">Placar de hoje</h3>
-            <div class="placar">
-              <div><strong class="t-verde" id="p-green">0</strong><span>Green</span></div>
-              <div><strong class="t-rubi" id="p-red">0</strong><span>Red</span></div>
-              <div><strong id="p-taxa">–</strong><span>Acerto</span></div>
+            <div class="placar2">
+              <div class="placar2-box placar2-green">
+                <strong id="p-green">0</strong>
+                <span>Green</span>
+              </div>
+              <div class="placar2-box placar2-red">
+                <strong id="p-red">0</strong>
+                <span>Red</span>
+              </div>
+              <div class="placar2-box placar2-taxa">
+                <strong id="p-taxa">–</strong>
+                <span>Acerto</span>
+              </div>
             </div>
           </article>
 
