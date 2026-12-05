@@ -216,6 +216,54 @@ i[data-ico] svg{width:100%;height:100%}
 /* col 2 (placar+hist) */
 .tela-sinais-corpo > .coluna{display:flex;flex-direction:column;gap:16px;min-width:0}
 
+/* ---- Regras base do card sinal ---- */
+.sinal{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);grid-template-rows:auto auto;gap:18px;padding:24px;background:radial-gradient(circle at 0% 50%,#123d2b,var(--painel) 60%)}
+.sinal.vivo{border-color:#26fb6b80;box-shadow:0 0 0 1px #26fb6b40,0 20px 50px -20px #26fb6b55}
+.sinal-info{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;min-width:0}
+.sinal-roda{grid-column:2;grid-row:1}
+.pano-bloco{grid-column:2;grid-row:2}
+.estado{display:flex;align-items:center;gap:10px;font:italic 800 clamp(22px,2.4vw,32px)/1 var(--titulo);text-transform:uppercase;margin-bottom:8px}
+.estado .pulso{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--verde);flex:none;animation:pulsar 1.4s infinite}
+.vivo .estado{color:var(--verde)}
+.motivo{font-size:14px;color:var(--nevoa);margin-bottom:14px;min-height:20px;line-height:1.4}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;min-height:54px;align-items:center}
+.fichas .vazio{font-size:13px;color:var(--nevoa);font-style:italic}
+.aposta{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 20px;border-radius:12px;font:italic 800 24px/1 var(--titulo);background:var(--painel2);border:1px solid var(--linha);color:var(--texto)}
+.dados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.dados div{background:var(--painel2);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;text-align:center}
+.dados dt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa);margin-bottom:4px}
+.dados dd{margin:0;font:italic 800 clamp(20px,2vw,26px)/1 var(--titulo);color:var(--texto)}
+.barra{height:3px;background:var(--painel2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.barra i{display:block;height:100%;background:var(--verde);border-radius:99px;transition:width .9s linear;width:0}
+/* ---- Pano (mesa de apostas) ---- */
+.pano{display:grid;grid-template-columns:.9fr repeat(12,1fr) 1fr;grid-template-rows:repeat(3,38px) 34px;gap:2px;padding:6px;background:var(--painel2);border-radius:12px}
+.cel{display:grid;place-items:center;border-radius:5px;cursor:default;font:700 13px/1 var(--corpo);position:relative;transition:transform .1s}
+.cel.vermelho{background:var(--rubi)} .cel.preto{background:var(--preto)} .cel.verde{background:#12915a}
+.cel.grupo{background:var(--linha);font-size:9px;letter-spacing:.03em;color:var(--nevoa);text-align:center;line-height:1.2}
+.cel.ficha{outline:2px solid var(--verde);outline-offset:-1px;z-index:1}
+.cel.ultimo{outline:2px solid var(--ouro);outline-offset:-1px}
+.cel.fora{opacity:.28}
+.cel.coberto{opacity:.6;outline:1px solid #ffffff30;outline-offset:-1px}
+.marca{position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--verde);border:2px solid var(--painel);display:grid;place-items:center}
+.pano-bloco h3{margin-bottom:8px}
+.pano-legenda{font-size:12px;color:var(--nevoa);margin-top:8px;line-height:1.4}
+.ultimos{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:2px 0}
+/* ---- Placar ---- */
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.placar > div{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--painel2);border:1px solid var(--linha);border-radius:12px;padding:14px 10px;text-align:center}
+.placar strong{font:italic 800 clamp(28px,3.5vw,42px)/1 var(--titulo);display:block}
+.placar span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa);display:block}
+.placar > div:first-child{background:linear-gradient(180deg,#26fb6b12,var(--painel2) 70%);border-color:#26fb6b40}
+/* ---- Histórico ---- */
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:400px;overflow-y:auto}
+.hist li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:13px;line-height:1.3}
+.hist li:last-child{border-bottom:none}
+.hist time{font-size:11px;font-weight:700;color:var(--nevoa);letter-spacing:.04em;min-width:40px;flex:none}
+.hist .alvos{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--nevoa)}
+.hist .alvos b{color:var(--texto);font-weight:700}
+.hist .selo{margin-left:auto;flex:none}
+.hist .vazio{padding:16px 0;color:var(--nevoa);font-style:italic;text-align:center;width:100%}
+
 /* No card sinal dentro do layout 3-col: layout vertical, sem a roda lateral */
 @media (min-width:1081px){
   .col-sinal .sinal{
