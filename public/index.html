@@ -112,7 +112,16 @@
           </div>
         </div>
         <div class="sala-topo-dir">
-          <label class="seletor seletor-sm"><select id="estrategia"></select></label>
+          <!-- dropdown estratégia customizado -->
+          <div class="estr-drop" id="estr-drop">
+            <button class="estr-btn" id="estr-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="estr-label">Números</span>
+              <svg class="estr-chevron" width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
+            </button>
+            <ul class="estr-list" id="estr-list" role="listbox" hidden></ul>
+          </div>
+          <!-- select hidden mantido para compatibilidade com app.js -->
+          <select id="estrategia" hidden></select>
           <span class="badge-ao-vivo"><i class="pulso"></i> AO VIVO</span>
         </div>
       </header>

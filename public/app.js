@@ -386,6 +386,57 @@
   $("estrategia").addEventListener("change", function () {
     estrategia = M.ESTRATEGIAS.filter(function (e) { return e.id === $("estrategia").value; })[0]; redesenhar();
   });
+
+  /* -- Dropdown estratégia customizado -- */
+  (function () {
+    var btn = $("estr-btn"), list = $("estr-list"), label = $("estr-label"), sel = $("estrategia");
+    if (!btn || !list) return;
+
+    function sincronizarList() {
+      var opts = sel.querySelectorAll("option");
+      if (!opts.length) return;
+      list.innerHTML = "";
+      opts.forEach(function (op) {
+        var li = document.createElement("li");
+        li.textContent = op.textContent;
+        li.setAttribute("role","option");
+        li.setAttribute("data-val", op.value);
+        li.setAttribute("aria-selected", op.selected ? "true" : "false");
+        if (op.selected && label) label.textContent = op.textContent;
+        li.addEventListener("click", function () {
+          sel.value = op.value;
+          sel.dispatchEvent(new Event("change"));
+          list.querySelectorAll("li").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+          li.setAttribute("aria-selected","true");
+          if (label) label.textContent = op.textContent;
+          fechar();
+        });
+        list.appendChild(li);
+      });
+    }
+
+    function abrir() {
+      sincronizarList();
+      list.hidden = false;
+      btn.setAttribute("aria-expanded","true");
+    }
+    function fechar() {
+      list.hidden = true;
+      btn.setAttribute("aria-expanded","false");
+    }
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      list.hidden ? abrir() : fechar();
+    });
+    document.addEventListener("click", function () { fechar(); });
+    list.addEventListener("click", function (e) { e.stopPropagation(); });
+
+    // sincroniza ao popular o select pelo motor (MutationObserver)
+    new MutationObserver(function () { sincronizarList(); })
+      .observe(sel, { childList: true });
+  })();
+  /* -- fim dropdown customizado -- */
   function redesenhar() { ultimoHash = null; primeira = true; atualizar(); }
 
   function bip() {

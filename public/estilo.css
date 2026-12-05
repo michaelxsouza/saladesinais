@@ -986,3 +986,65 @@ i[data-ico] svg{width:100%;height:100%}
   font-size:12px;color:var(--nevoa);text-align:center;
   padding-top:4px;
 }
+
+/* ============================================================
+   DROPDOWN ESTRATÉGIA CUSTOMIZADO
+   ============================================================ */
+.estr-drop{
+  position:relative;
+}
+.estr-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 12px;
+  border-radius:10px;
+  background:var(--painel2);border:1px solid var(--linha);
+  color:var(--texto);cursor:pointer;
+  font:600 12px/1 var(--corpo);
+  transition:border-color .15s,color .15s;
+  white-space:nowrap;
+}
+.estr-btn:hover{
+  border-color:var(--verde);color:var(--verde);
+}
+.estr-btn[aria-expanded="true"]{
+  border-color:var(--verde);color:var(--verde);
+}
+.estr-chevron{
+  color:var(--nevoa);flex:none;
+  transition:transform .2s;
+}
+.estr-btn[aria-expanded="true"] .estr-chevron{
+  transform:rotate(180deg);
+}
+.estr-list{
+  position:absolute;top:calc(100% + 6px);right:0;
+  min-width:160px;
+  background:var(--painel2);border:1px solid var(--linha);
+  border-radius:12px;
+  padding:6px;
+  list-style:none;margin:0;
+  z-index:200;
+  box-shadow:0 8px 24px #0007;
+  animation:fadeSlide .15s ease;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.estr-list li{
+  padding:9px 12px;
+  border-radius:8px;
+  font:500 13px/1 var(--corpo);
+  color:var(--nevoa);
+  cursor:pointer;
+  transition:background .12s,color .12s;
+}
+.estr-list li:hover{
+  background:var(--painel);
+  color:var(--texto);
+}
+.estr-list li[aria-selected="true"]{
+  background:#26fb6b18;
+  color:var(--verde);
+  font-weight:700;
+}
