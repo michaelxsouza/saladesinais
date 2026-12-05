@@ -20,16 +20,15 @@
     <img class="logo" src="img/logo.png" alt="Sinais do Mestre">
     <p class="sobretitulo">Sala de sinais</p>
     <h1>Entre na sala</h1>
-    <p class="apoio">Digite seu nome e WhatsApp para acessar os sinais.</p>
-    <label for="nome-campo">Nome</label>
-    <input id="nome-campo" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome" required>
-    <label for="zap-campo">WhatsApp</label>
-    <input id="zap-campo" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="(31) 99999-9999" required>
+    <p class="apoio">Use sua conta da Jogou Ganhou para acessar os sinais.</p>
+    <label for="email-campo">E-mail</label>
+    <input id="email-campo" type="email" autocomplete="email" maxlength="120" placeholder="seu@email.com" required>
+    <label for="senha-campo">Senha</label>
+    <input id="senha-campo" type="password" autocomplete="current-password" maxlength="100" placeholder="Sua senha" required>
     <input class="isca" id="site-campo" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="erro" id="erro" role="alert"></p>
     <button class="btn verde" id="btn-entrar" type="submit">Entrar na sala</button>
-    <a class="btn contorno" data-href="urlCasa" target="_blank" rel="noopener">Criar conta na Jogou Ganhou</a>
-    <p class="miudo">Ao entrar, você concorda em receber contato da Jogou Ganhou por WhatsApp.</p>
+    <a class="btn contorno" data-href="urlCadastro" target="_blank" rel="noopener">Criar conta na Jogou Ganhou</a>
     <p class="miudo">+18 · Jogue com responsabilidade.</p>
   </form>
 </main>
@@ -100,21 +99,32 @@
     <!-- SINAIS -->
     <section class="tela" id="tela-sinais" hidden>
       <div class="sinais-topo">
-        <div class="titulo-tela"><p class="sobretitulo">Ao vivo</p><h1>Sinais</h1></div>
+        <div class="titulo-tela">
+          <p class="sobretitulo">Ao vivo</p>
+          <h1>Sinais</h1>
+          <p class="online-contador"><span class="online-bolinha"></span><span id="online-num">247</span> alunos online agora</p>
+        </div>
         <div class="controles">
           <div class="abas" id="abas" role="tablist" aria-label="Mesas"></div>
           <label class="seletor"><span>Estratégia</span><select id="estrategia"></select></label>
         </div>
       </div>
 
-      <div class="sinais-grade">
-        <div class="coluna">
+      <!-- Grade: sinal | placar | mesa -->
+      <div class="tela-sinais-corpo">
+
+        <!-- COLUNA 1: SINAL -->
+        <div class="col-sinal">
           <article class="painel sinal" id="sinal" aria-live="polite">
             <div class="sinal-roda" id="roda-sinal"></div>
             <div class="sinal-info">
               <p class="sobretitulo" id="sinal-mesa"></p>
               <p class="estado"><i class="pulso"></i><span id="estado-txt">Analisando a mesa</span></p>
               <p class="motivo" id="motivo"></p>
+              <div class="caixa-apostar" id="caixa-apostar" style="display:none">
+                <span class="caixa-apostar-label">Apostar em</span>
+                <div class="caixa-apostar-nums" id="caixa-apostar-nums"></div>
+              </div>
               <div class="fichas" id="fichas"></div>
               <dl class="dados">
                 <div><dt>Tentativa</dt><dd id="tentativa">–</dd></div>
@@ -137,6 +147,7 @@
           </article>
         </div>
 
+        <!-- COLUNA 2: PLACAR + HISTÓRICO -->
         <div class="coluna">
           <article class="painel">
             <h3>Placar de hoje</h3>
@@ -152,38 +163,92 @@
           </article>
           <label class="som"><input type="checkbox" id="som"> Avisar com som quando sair sinal</label>
         </div>
+
+        <!-- COLUNA 3: MESA AO VIVO -->
+      <!-- MESA AO VIVO -->
+      <div class="mesa-ao-vivo" id="bloco-mesa">
+        <div class="mesa-ao-vivo-topo">
+          <span class="pulso-vivo"><i class="pulso"></i> Ao vivo</span>
+          <span id="mesa-ao-vivo-nome">Roleta Brasileira Live</span>
+          <span class="mesa-ao-vivo-provedor">Playtech Live</span>
+          <button class="mav-fechar-btn" id="btn-fechar-iframe" type="button" aria-label="Fechar mesa" hidden>✕</button>
+        </div>
+        <!-- IFRAME (oculto até sessão ser criada) -->
+        <div class="mav-iframe-wrap" id="mav-iframe-wrap" hidden>
+          <iframe id="mav-iframe"
+            allow="autoplay; clipboard-write; encrypted-media; screen-wake-lock"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Mesa ao vivo"></iframe>
+        </div>
+        <!-- BANNER (exibido enquanto não há sessão ativa) -->
+        <a class="mav-banner" id="btn-abrir-mesa" href="https://jogouganhou.io/games/playtech-live/roleta-brasileira-live" target="_blank" rel="noopener">
+          <div class="mav-bg" aria-hidden="true">
+            <div class="mav-roda">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="96" fill="none" stroke="#26fb6b22" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="#26fb6b18" stroke-width="1"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#26fb6b14" stroke-width="1"/>
+                <g font-family="'Barlow Condensed',sans-serif" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                  <text transform="rotate(0 100 100) translate(100 8)" fill="#d5303b">0</text>
+                  <text transform="rotate(9.73 100 100) translate(100 8)" fill="#f4f6f3">32</text>
+                  <text transform="rotate(19.46 100 100) translate(100 8)" fill="#d5303b">15</text>
+                  <text transform="rotate(29.19 100 100) translate(100 8)" fill="#f4f6f3">19</text>
+                  <text transform="rotate(38.92 100 100) translate(100 8)" fill="#d5303b">4</text>
+                  <text transform="rotate(48.65 100 100) translate(100 8)" fill="#f4f6f3">21</text>
+                  <text transform="rotate(58.38 100 100) translate(100 8)" fill="#d5303b">2</text>
+                  <text transform="rotate(68.11 100 100) translate(100 8)" fill="#f4f6f3">25</text>
+                  <text transform="rotate(77.84 100 100) translate(100 8)" fill="#d5303b">17</text>
+                  <text transform="rotate(87.57 100 100) translate(100 8)" fill="#f4f6f3">34</text>
+                  <text transform="rotate(97.3 100 100) translate(100 8)" fill="#d5303b">6</text>
+                  <text transform="rotate(107.03 100 100) translate(100 8)" fill="#f4f6f3">27</text>
+                  <text transform="rotate(116.76 100 100) translate(100 8)" fill="#d5303b">13</text>
+                  <text transform="rotate(126.49 100 100) translate(100 8)" fill="#f4f6f3">36</text>
+                  <text transform="rotate(136.22 100 100) translate(100 8)" fill="#d5303b">11</text>
+                  <text transform="rotate(145.95 100 100) translate(100 8)" fill="#f4f6f3">30</text>
+                  <text transform="rotate(155.68 100 100) translate(100 8)" fill="#d5303b">8</text>
+                  <text transform="rotate(165.41 100 100) translate(100 8)" fill="#f4f6f3">23</text>
+                  <text transform="rotate(175.14 100 100) translate(100 8)" fill="#d5303b">10</text>
+                  <text transform="rotate(184.87 100 100) translate(100 8)" fill="#f4f6f3">5</text>
+                  <text transform="rotate(194.6 100 100) translate(100 8)" fill="#d5303b">24</text>
+                  <text transform="rotate(204.33 100 100) translate(100 8)" fill="#f4f6f3">16</text>
+                  <text transform="rotate(214.06 100 100) translate(100 8)" fill="#d5303b">33</text>
+                  <text transform="rotate(223.79 100 100) translate(100 8)" fill="#f4f6f3">1</text>
+                  <text transform="rotate(233.52 100 100) translate(100 8)" fill="#d5303b">20</text>
+                  <text transform="rotate(243.25 100 100) translate(100 8)" fill="#f4f6f3">14</text>
+                  <text transform="rotate(252.98 100 100) translate(100 8)" fill="#d5303b">31</text>
+                  <text transform="rotate(262.71 100 100) translate(100 8)" fill="#f4f6f3">9</text>
+                  <text transform="rotate(272.44 100 100) translate(100 8)" fill="#d5303b">22</text>
+                  <text transform="rotate(282.17 100 100) translate(100 8)" fill="#f4f6f3">18</text>
+                  <text transform="rotate(291.9 100 100) translate(100 8)" fill="#d5303b">29</text>
+                  <text transform="rotate(301.63 100 100) translate(100 8)" fill="#f4f6f3">7</text>
+                  <text transform="rotate(311.36 100 100) translate(100 8)" fill="#d5303b">28</text>
+                  <text transform="rotate(321.09 100 100) translate(100 8)" fill="#f4f6f3">12</text>
+                  <text transform="rotate(330.82 100 100) translate(100 8)" fill="#d5303b">35</text>
+                  <text transform="rotate(340.55 100 100) translate(100 8)" fill="#f4f6f3">3</text>
+                  <text transform="rotate(350.28 100 100) translate(100 8)" fill="#d5303b">26</text>
+                </g>
+                <circle cx="100" cy="100" r="40" fill="#0b0d0c" stroke="#26fb6b22" stroke-width="1"/>
+                <circle cx="100" cy="100" r="10" fill="#26fb6b" opacity=".2"/>
+              </svg>
+            </div>
+            <div class="mav-gradiente"></div>
+          </div>
+          <div class="mav-corpo">
+            <div class="mav-esq">
+              <p class="mav-label">Mesa ao vivo</p>
+              <p class="mav-titulo" id="mesa-ao-vivo-label">Roleta Brasileira Live</p>
+              <p class="mav-sub">Playtech Live · Jogou Ganhou</p>
+            </div>
+            <div class="mav-dir">
+              <span class="mav-btn" id="mav-btn-txt">Abrir mesa ↗</span>
+            </div>
+          </div>
+        </a>
       </div>
-    </section>
 
-    <!-- PERFIL -->
-    <section class="tela" id="tela-perfil" hidden>
-      <div class="titulo-tela"><p class="sobretitulo">Conta</p><h1>Perfil</h1></div>
-      <article class="painel perfil">
-        <span class="avatar grande" id="perfil-avatar">A</span>
-        <div><strong id="perfil-nome">Aluno</strong><p class="apoio" id="perfil-acesso">Acesso pela conta da Jogou Ganhou.</p></div>
-        <button class="btn contorno" id="sair2" type="button">Sair da sala</button>
-      </article>
-    </section>
 
-    <footer class="rodape">+18. Sinais são sugestões de entrada e não garantem ganho: cada giro é independente. Jogue com responsabilidade e só com o que pode perder.</footer>
-  </div>
-
-  <nav class="inferior" aria-label="Principal">
-    <a href="#inicio" data-rota="inicio"><i data-ico="casa"></i>Início</a>
-    <a href="#aulas" data-rota="aulas"><i data-ico="aula"></i>Aulas</a>
-    <a href="#sinais" data-rota="sinais"><i data-ico="raio"></i>Sinais</a>
-    <a href="#perfil" data-rota="perfil"><i data-ico="pessoa"></i>Perfil</a>
-  </nav>
-</div>
-
-<!-- Aula (vídeo) -->
-<div class="modal" id="modal" hidden>
-  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-    <div class="modal-topo"><strong id="modal-titulo"></strong><button class="icone-btn" id="modal-fechar" type="button" aria-label="Fechar aula">✕</button></div>
-    <div class="modal-video" id="modal-video"></div>
-  </div>
-</div>
-<div class="aviso" id="aviso" role="status" hidden></div>
+      </div><!-- /tela-sinais-corpo -->
 
 <script src="config.js"></script>
 <script src="motor.js"></script>
