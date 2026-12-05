@@ -209,7 +209,7 @@
   /* ---------- SSE — dados reais do WebSocket via backend ---------- */
   var intervaloTick;    // referência do setInterval de simulação
   var ultimoFim = Date.now();    // timestamp do último evento "fim" do SSE (inicia agora para countdown imediato)
-  var INTERVALO_SSE = 10000; // 10 s entre ciclos
+  var INTERVALO_SSE = 5000; // 5 s entre ciclos (o servidor divide a resposta entre os alunos)
 
   function conectarSSE() {
     if (!window.EventSource) return;  // browser antigo: fica simulando
@@ -229,7 +229,7 @@
     es.addEventListener("fim", function () {
       ultimoFim = Date.now();
       es.close();
-      setTimeout(conectarSSE, INTERVALO_SSE);
+      setTimeout(conectarSSE, document.hidden ? 20000 : INTERVALO_SSE); // aba em segundo plano consulta menos
     });
 
     es.onerror = function () {
@@ -244,6 +244,7 @@
 
   function ficha(n, tam) { return '<span class="num ' + M.cor(n) + (tam ? " " + tam : "") + '">' + n + "</span>"; }
   function hora(ms) {
+    if (!ms) return "--:--"; // resultado anterior à abertura da sala: hora desconhecida
     return new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
   }
 
@@ -629,7 +630,7 @@
           ? s.aposta.map(function (t) { return '<span class="aposta">' + esc(t) + "</span>"; }).join("")
           : s.alvos.map(function (n) { return ficha(n, "g"); }).join("");
       }
-      $("tentativa").textContent = s.tentativa + " de " + estrategia.tentativas;
+      $("tentativa").textContent = s.tentativa + " de " + (s.tentativas || estrategia.tentativas);
       $("qtd-fichas").textContent = (s.aposta || s.alvos).length;
     } else {
       // --- Novo layout: mostrar analisando, ocultar entrada ---
@@ -668,7 +669,7 @@
     $("hist").innerHTML = lista.length ? lista.map(function (x) {
       var selo = x.status === "green" ? "Green " + x.tentativa + "ª" : x.status === "red" ? "Red" : "Em jogo";
       var saiu = x.status === "ativo" ? "" : " → <b>" + x.numero + "</b>";
-      return '<li><time class="hist-hora">' + hora(x.hora) + '</time><span class="hist-nums alvos">' + (x.aposta ? x.aposta.join(" + ") : x.alvos.join(" · ")) + saiu +
+      return '<li><time class="hist-hora">' + hora(x.hora) + '</time><span class="hist-nums alvos">' + (estrategia.composta && x.estr ? "<b>" + esc(x.estr) + "</b> · " : "") + (x.aposta ? x.aposta.join(" + ") : x.alvos.join(" · ")) + saiu +
         '</span><span class="hist-selo selo ' + x.status + '">' + selo + "</span></li>";
     }).join("") : '<li class="vazio">Nenhum sinal ainda hoje nesta mesa.</li>';
 

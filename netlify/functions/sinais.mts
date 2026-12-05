@@ -37,11 +37,21 @@ function iniciarWS() {
 
 iniciarWS();
 
+let ultimaReq = 0;
+const espera = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
+
 export default async (_req: Request) => {
-  // Aguarda até 3 s para o WS ter alguma coisa, se o cache estiver vazio
-  if (Object.keys(cache).length === 0) {
-    await new Promise<void>((res) => setTimeout(res, 3000));
-  }
+  // Religa o WS se caiu enquanto a função estava congelada
+  iniciarWS();
+
+  // Função parada por um tempo: dá um instante para entregar o que ficou na fila do WS
+  const agora = Date.now();
+  if (agora - ultimaReq > 4000) await espera(200);
+  ultimaReq = agora;
+
+  // Cache vazio (partida a frio): espera até 3 s, mas responde assim que chegar algo
+  const limite = Date.now() + 3000;
+  while (Object.keys(cache).length === 0 && Date.now() < limite) await espera(100);
 
   // Snapshot atual do cache
   const dados = Object.entries(cache).map(([key, results]) => ({ key, results }));
@@ -54,6 +64,10 @@ export default async (_req: Request) => {
     headers: {
       "content-type": "text/event-stream",
       "cache-control": "no-store",
+      // O CDN da Netlify divide a mesma resposta entre todos os alunos por 3 s:
+      // a função roda no máximo ~1x a cada 3 s, não importa quantos estejam na sala.
+      // Resposta vazia não é guardada.
+      ...(dados.length ? { "netlify-cdn-cache-control": "public, s-maxage=3" } : {}),
       "access-control-allow-origin": "*",
     },
   });

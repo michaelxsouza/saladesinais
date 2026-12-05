@@ -17,6 +17,7 @@
 
   // Histórico real por wsKey — preenchido pelo app.js via /api/sinais
   var histReal = {};  // { wsKey: [n0, n1, n2, ...] } — índice 0 = mais recente
+  var histTempo = {}; // { wsKey: [ms|null, ...] } — quando cada resultado chegou (mesmo índice de histReal)
 
   var MESAS = (g.SALA_CONFIG && g.SALA_CONFIG.mesas && g.SALA_CONFIG.mesas.length) ? g.SALA_CONFIG.mesas : [
     { id: "demo-a", nome: "Mesa Demo A", semente: 101 },
@@ -115,6 +116,39 @@
     }
   ];
 
+  // "Todas": roda as estratégias juntas e mostra o primeiro sinal que aparecer em qualquer uma.
+  ESTRATEGIAS.unshift({
+    id: "todas",
+    nome: "Todas",
+    descricao: "Acompanha todas as estratégias e avisa assim que qualquer uma tiver entrada.",
+    tentativas: 3,
+    composta: true
+  });
+
+  function ordemDoSinal(s) { return s.idx !== undefined ? s.idx : s.rodada; }
+
+  function combinar(mesa, agora) {
+    var rs = ESTRATEGIAS.filter(function (e) { return !e.composta; })
+      .map(function (e) { return analisar(mesa, e, agora); });
+    var sinais = [], greens = 0, reds = 0, ativo = null;
+    rs.forEach(function (r) {
+      sinais = sinais.concat(r.sinais);
+      greens += r.placar.greens; reds += r.placar.reds;
+      if (r.ativo && (!ativo || ordemDoSinal(r.ativo) > ordemDoSinal(ativo))) ativo = r.ativo;
+    });
+    sinais.sort(function (a, b) { return ordemDoSinal(b) - ordemDoSinal(a); });
+    var base = rs[0], fechados = greens + reds;
+    return {
+      modoReal: base.modoReal,
+      ultimos: base.ultimos,
+      sinais: sinais,
+      ativo: ativo,
+      placar: { greens: greens, reds: reds, taxa: fechados ? Math.round((greens / fechados) * 100) : null },
+      proximoResultadoEm: base.proximoResultadoEm,
+      rodada: base.rodada
+    };
+  }
+
   function rodadaAtual(agora) { return Math.floor(agora / PERIODO) - 1; }
   function primeiraRodadaDoDia(agora) {
     var dia = Math.floor((agora - FUSO_MS) / 86400000);
@@ -144,7 +178,9 @@
         if (g2) {
           aberto = {
             id: mesa.id + ":" + estrategia.id + ":" + i, idx: i,
-            hora: Date.now(), alvos: g2.alvos, aposta: g2.aposta || null,
+            hora: (histTempo[mesa.wsKey] || [])[historicoReal.length - 1 - i] || null,
+            estr: estrategia.nome, tentativas: estrategia.tentativas,
+            alvos: g2.alvos, aposta: g2.aposta || null,
             fichasEm: g2.fichasEm || g2.alvos.map(function (x) { return "n" + x; }),
             motivo: g2.motivo, status: "ativo"
           };
@@ -167,6 +203,7 @@
 
   // Entrada unificada: usa real se tiver, simulação se não tiver.
   function analisar(mesa, estrategia, agora) {
+    if (estrategia.composta) return combinar(mesa, agora);
     var chave = mesa.wsKey;
     if (chave && histReal[chave] && histReal[chave].length >= 3) {
       return analisarComHistorico(mesa, estrategia, histReal[chave]);
@@ -191,7 +228,8 @@
         if (g2) {
           aberto = {
             id: mesa.id + ":" + estrategia.id + ":" + r, rodada: r,
-            hora: (r + 1) * PERIODO, alvos: g2.alvos, aposta: g2.aposta || null,
+            hora: (r + 1) * PERIODO, estr: estrategia.nome, tentativas: estrategia.tentativas,
+            alvos: g2.alvos, aposta: g2.aposta || null,
             fichasEm: g2.fichasEm || g2.alvos.map(function (x) { return "n" + x; }),
             motivo: g2.motivo, status: "ativo"
           };
@@ -214,7 +252,22 @@
 
   // Chamado pelo app.js quando chega dado novo do SSE
   function atualizarHistorico(wsKey, results) {
-    histReal[wsKey] = results.map(Number);
+    var novo = results.map(Number), antigo = histReal[wsKey], tempos = histTempo[wsKey] || [];
+    var agora = Date.now(), t = [], k, j, n, ok;
+    if (!antigo || !antigo.length) {
+      for (j = 0; j < novo.length; j++) t.push(null); // histórico anterior: hora desconhecida
+    } else {
+      // k = quantos resultados novos entraram no começo da lista
+      for (k = 0; k <= novo.length; k++) {
+        n = Math.min(novo.length - k, antigo.length); ok = true;
+        for (j = 0; j < n; j++) if (novo[k + j] !== antigo[j]) { ok = false; break; }
+        if (ok) break;
+      }
+      for (j = 0; j < k; j++) t.push(agora);
+      for (j = 0; j < novo.length - k; j++) t.push(tempos[j] === undefined ? null : tempos[j]);
+    }
+    histTempo[wsKey] = t;
+    histReal[wsKey] = novo;
   }
 
   g.Motor = {
