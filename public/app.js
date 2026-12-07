@@ -251,6 +251,7 @@
 
   /* ---------- Mesa ao vivo — iframe com sessão JG ---------- */
   var jgSessionId = null;        // ID da sessão de jogo atual
+  var mesaDoIframe = null;       // id da mesa a que o iframe aberto pertence
   var pingInterval = null;       // setInterval do ping (a cada 4 min)
 
   function abrirIframe(url, sessionId) {
@@ -273,6 +274,7 @@
     var salaTopo = document.querySelector(".sala-topo");
     if (salaTopo) salaTopo.classList.add("iframe-aberto");
     jgSessionId = sessionId;
+    mesaDoIframe = mesa ? mesa.id : null;
     // Ping a cada 4 min (antes do limite de 5 min do servidor)
     clearInterval(pingInterval);
     pingInterval = setInterval(function () {
@@ -318,7 +320,7 @@
 
   function abrirSessaoJogo() {
     var jgTok = ler(CHAVE_JG);
-    if (!jgTok || !mesa) return;
+    if (!jgTok || !mesa || !mesa.gameId) return; // sem gameId não dá para abrir a sessão (evita abrir a mesa errada)
     var banner = $("btn-abrir-mesa");
     var btnTxt = $("mav-btn-txt");
     var loginJg = $("mav-login-jg");
@@ -331,7 +333,7 @@
     fetch("/api/jg?acao=jogar", {
       method: "POST",
       headers: { "content-type": "application/json", "x-jg-cookie": jgTok },
-      body: JSON.stringify({ gameId: mesa.gameId || "ba98551e-3ebc-4e8c-8759-bb3603ea54b5", device: /Mobi/i.test(navigator.userAgent) ? "mobile" : "desktop" })
+      body: JSON.stringify({ gameId: mesa.gameId, device: /Mobi/i.test(navigator.userAgent) ? "mobile" : "desktop" })
     })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -377,10 +379,11 @@
     if (linkBtn) linkBtn.href = url;
     // Se tiver sessão JG ativa, abre o iframe automaticamente
     var jgTok = ler(CHAVE_JG);
-    if (jgTok && !jgSessionId) {
+    if (jgTok && (!jgSessionId || mesaDoIframe !== mesa.id)) {
       if (loginJg) loginJg.hidden = true;
       fecharIframe();
-      abrirSessaoJogo();
+      if (linkBtn) linkBtn.hidden = false;
+      abrirSessaoJogo(); // sem gameId não faz nada: fica o banner com o link da casa
     } else if (!jgTok) {
       // Sem token JG: esconde banner e mostra form de login inline
       if (linkBtn) linkBtn.hidden = true;
@@ -427,7 +430,7 @@
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("#btn-abrir-mesa"); if (!b) return;
     var jgTok = ler(CHAVE_JG);
-    if (!jgTok) return; // sem sessão JG, o href padrão vai funcionar
+    if (!jgTok || !mesa.gameId) return; // sem sessão JG ou sem gameId, o link padrão abre a mesa na casa
     ev.preventDefault();
     abrirSessaoJogo();
   });
