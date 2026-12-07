@@ -11,6 +11,7 @@ const WS_KEY = process.env.WS_KEY ?? "";
 // Mantém um cache dos últimos resultados para entregar imediatamente ao conectar.
 // (escopo do processo — compartilhado entre invocações quentes da função)
 const cache: Record<string, number[]> = {};
+const chavesVistas = new Set<string>(); // todas as mesas que o socket já mandou (diagnóstico)
 let wsConn: WebSocket | null = null;
 let wsReconect: ReturnType<typeof setTimeout> | null = null;
 
@@ -24,6 +25,7 @@ function iniciarWS() {
         const d = JSON.parse(typeof ev.data === "string" ? ev.data : ev.data.toString());
         if (d.game && Array.isArray(d.results)) {
           cache[d.key || d.game] = d.results.map(Number);
+          chavesVistas.add(String(d.key || d.game));
         }
       } catch {}
     };
@@ -40,9 +42,19 @@ iniciarWS();
 let ultimaReq = 0;
 const espera = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
 
-export default async (_req: Request) => {
+export default async (req: Request) => {
   // Religa o WS se caiu enquanto a função estava congelada
   iniciarWS();
+
+  // Diagnóstico: /api/sinais?lista=1 mostra quais mesas o socket está enviando.
+  // A mesa só aparece depois que ela termina uma rodada; recarregue algumas vezes.
+  if (new URL(req.url).searchParams.get("lista")) {
+    await espera(9000);
+    return new Response(JSON.stringify({ mesas: [...chavesVistas].sort() }, null, 2), {
+      status: 200,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
 
   // Função parada por um tempo: dá um instante para entregar o que ficou na fila do WS
   const agora = Date.now();
