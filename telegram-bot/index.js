@@ -201,7 +201,8 @@ function conectar() {
 
 async function main() {
   const faltando = [];
-  if (!WS_KEY) faltando.push("WS_KEY");
+  const modoTeste = process.argv.indexOf("--teste") >= 0;
+  if (!WS_KEY && !modoTeste) faltando.push("WS_KEY");
   if (!DRY && !TOKEN) faltando.push("TELEGRAM_BOT_TOKEN");
   if (!DRY && !CHAT) faltando.push("TELEGRAM_CHAT_ID");
   if (faltando.length) { console.error("Faltam variáveis de ambiente: " + faltando.join(", ")); process.exit(1); }
