@@ -1,4 +1,5 @@
 import type { Config } from "@netlify/functions";
+import { sessaoOk } from "../lib/sessao.ts";
 
 // GET /api/sinais  →  Server-Sent Events com últimos resultados de cada mesa
 // O frontend escuta e atualiza o histórico em tempo real.
@@ -7,6 +8,10 @@ import type { Config } from "@netlify/functions";
 
 const WS_URL = "wss://ws.grupoautoma.com/roulette";
 const WS_KEY = process.env.WS_KEY ?? "";
+// Quando SESSAO_SEGREDO está definido, só quem tem a sessão assinada (cookie emitido no login)
+// recebe os sinais. Sem ele, a rota fica aberta como antes (e avisa no log).
+const SESSAO_SEGREDO = process.env.SESSAO_SEGREDO ?? "";
+if (!SESSAO_SEGREDO) console.warn("SESSAO_SEGREDO ausente: /api/sinais está aberto sem login.");
 
 // Mantém um cache dos últimos resultados para entregar imediatamente ao conectar.
 // (escopo do processo — compartilhado entre invocações quentes da função)
@@ -46,6 +51,20 @@ export default async (req: Request) => {
   // Religa o WS se caiu enquanto a função estava congelada
   iniciarWS();
 
+  // Exige sessão válida (cookie HttpOnly assinado). EventSource não lê status HTTP,
+  // então a recusa vai como evento "sessao" e o front manda o aluno para o login.
+  const protegido = !!SESSAO_SEGREDO;
+  if (protegido && !sessaoOk(req, SESSAO_SEGREDO)) {
+    if (new URL(req.url).searchParams.get("lista")) {
+      return new Response(JSON.stringify({ ok: false, mensagem: "não autorizado" }), {
+        status: 401, headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
+    }
+    return new Response("event: sessao\ndata: expirada\n\n", {
+      status: 200, headers: { "content-type": "text/event-stream", "cache-control": "no-store" },
+    });
+  }
+
   // Diagnóstico: /api/sinais?lista=1 mostra quais mesas o socket está enviando.
   // A mesa só aparece depois que ela termina uma rodada; recarregue algumas vezes.
   if (new URL(req.url).searchParams.get("lista")) {
@@ -76,11 +95,9 @@ export default async (req: Request) => {
     headers: {
       "content-type": "text/event-stream",
       "cache-control": "no-store",
-      // O CDN da Netlify divide a mesma resposta entre todos os alunos por 3 s:
-      // a função roda no máximo ~1x a cada 3 s, não importa quantos estejam na sala.
-      // Resposta vazia não é guardada.
-      ...(dados.length ? { "netlify-cdn-cache-control": "public, s-maxage=3" } : {}),
-      "access-control-allow-origin": "*",
+      // Com login exigido, a resposta NÃO pode ir para o cache compartilhado do CDN
+      // (senão serviria os sinais a quem não está logado). Sem login, mantém o cache de 3 s.
+      ...(!protegido && dados.length ? { "netlify-cdn-cache-control": "public, s-maxage=3" } : {}),
     },
   });
 };

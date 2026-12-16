@@ -1,4 +1,5 @@
 import type { Config } from "@netlify/functions";
+import { criarToken, cookieSessao, cookieLimpar } from "../lib/sessao.ts";
 
 // Proxy seguro para a API da Jogou Ganhou.
 // Chama a JG API diretamente com Origin correto.
@@ -7,6 +8,36 @@ import type { Config } from "@netlify/functions";
 
 const JG = "https://jogouganhou.io";
 const WS_KEY = process.env.WS_KEY ?? "";
+const SESSAO_SEGREDO = process.env.SESSAO_SEGREDO ?? "";
+
+// Só estes sites podem chamar a API pelo navegador (CORS).
+const ORIGENS = new Set([
+  "https://sinaisdomestre.netlify.app",
+  "https://sinaisdomestre.com",
+  "https://www.sinaisdomestre.com",
+]);
+function origemPermitida(req: Request): string {
+  const o = req.headers.get("origin") ?? "";
+  return ORIGENS.has(o) ? o : "";
+}
+
+// Limite de tentativas de login (por IP e por e-mail). Memória da instância:
+// freia força bruta básica sem depender de banco.
+const JANELA_MS = 15 * 60 * 1000;
+const MAX_TENTATIVAS = 8;
+const tentativas = new Map<string, { n: number; ate: number }>();
+function bloqueado(chave: string): boolean {
+  const t = tentativas.get(chave);
+  if (!t) return false;
+  if (t.ate < Date.now()) { tentativas.delete(chave); return false; }
+  return t.n >= MAX_TENTATIVAS;
+}
+function falhou(chave: string) {
+  const t = tentativas.get(chave);
+  if (!t || t.ate < Date.now()) tentativas.set(chave, { n: 1, ate: Date.now() + JANELA_MS });
+  else t.n++;
+  if (tentativas.size > 5000) for (const [k, v] of tentativas) if (v.ate < Date.now()) tentativas.delete(k);
+}
 
 // ID fixo da Roleta Brasileira Live (confirmado pelo time JG)
 const GAME_ID_BRASILEIRA = "ba98551e-3ebc-4e8c-8759-bb3603ea54b5";
@@ -16,15 +47,16 @@ function isAdmin(req: Request) {
   return req.headers.get("x-ws-key") === WS_KEY && WS_KEY !== "";
 }
 
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "content-type": "application/json",
-      "access-control-allow-origin": "*",
-      "cache-control": "no-store",
-    },
+let origemAtual = "";
+function json(body: unknown, status = 200, extra: [string, string][] = []) {
+  const h = new Headers({
+    "content-type": "application/json",
+    "cache-control": "no-store",
+    "vary": "Origin",
   });
+  if (origemAtual) h.set("access-control-allow-origin", origemAtual);
+  for (const [k, v] of extra) h.append(k, v);
+  return new Response(JSON.stringify(body), { status, headers: h });
 }
 
 // Headers base para chamar a JG API — Origin obrigatório, sem Sec-Fetch-Site
@@ -47,17 +79,25 @@ export default async (req: Request) => {
 
   // User-Agent do aluno (para manter na sessão)
   const ua = req.headers.get("user-agent") ?? "";
+  origemAtual = origemPermitida(req);
+  const origemHeader = req.headers.get("origin") ?? "";
 
   // ── CORS preflight ──────────────────────────────────────────
   if (req.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
-      headers: {
-        "access-control-allow-origin": "*",
+      headers: origemAtual ? {
+        "access-control-allow-origin": origemAtual,
         "access-control-allow-methods": "GET, POST, OPTIONS",
         "access-control-allow-headers": "content-type, x-jg-cookie, x-ws-key",
-      },
+        "vary": "Origin",
+      } : {},
     });
+  }
+
+  // Requisição de outro site (Origin presente e não autorizado): recusa.
+  if (origemHeader && !origemAtual && acao !== "") {
+    return json({ ok: false, mensagem: "Origem não permitida." }, 403);
   }
 
   // ── LOGIN ───────────────────────────────────────────────────
@@ -66,6 +106,12 @@ export default async (req: Request) => {
     const email = body.email ?? "";
     const senha = body.senha ?? body.password ?? "";
     if (!email || !senha) return json({ ok: false, mensagem: "E-mail e senha são obrigatórios." }, 400);
+
+    const ip = req.headers.get("x-nf-client-connection-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+    const kIp = "ip:" + ip, kMail = "em:" + email.toLowerCase().slice(0, 120);
+    if (bloqueado(kIp) || bloqueado(kMail)) {
+      return json({ ok: false, mensagem: "Muitas tentativas. Aguarde alguns minutos e tente de novo." }, 429);
+    }
 
     const r = await fetch(`${JG}/api/auth/login`, {
       method: "POST",
@@ -83,10 +129,14 @@ export default async (req: Request) => {
 
     if (!r.ok || !data) {
       const msg = data?.message ?? "E-mail ou senha incorretos.";
+      falhou(kIp); falhou(kMail);
       return json({ ok: false, mensagem: msg }, 401);
     }
 
-    return json({ ok: true, cookie: cookieStr, usuario: data });
+    tentativas.delete(kMail);
+    // Sessão da sala: cookie HttpOnly assinado que libera /api/sinais.
+    const extra: [string, string][] = SESSAO_SEGREDO ? [["set-cookie", cookieSessao(criarToken(SESSAO_SEGREDO))]] : [];
+    return json({ ok: true, cookie: cookieStr, usuario: data }, 200, extra);
   }
 
   // ── ME (dados do usuário) ───────────────────────────────────
@@ -194,8 +244,9 @@ export default async (req: Request) => {
 
   // ── LOGOUT ──────────────────────────────────────────────────
   if (req.method === "POST" && acao === "logout") {
+    const limpar: [string, string][] = [["set-cookie", cookieLimpar()]];
     const cookie = req.headers.get("x-jg-cookie") ?? "";
-    if (!cookie) return json({ ok: true }); // sem sessão, já "deslogado"
+    if (!cookie) return json({ ok: true }, 200, limpar); // sem sessão, já "deslogado"
 
     // Fire-and-forget — não bloqueia o frontend
     fetch(`${JG}/api/auth/logout`, {
@@ -204,7 +255,7 @@ export default async (req: Request) => {
       body: JSON.stringify({}),
     }).catch(() => {});
 
-    return json({ ok: true });
+    return json({ ok: true }, 200, limpar);
   }
 
   return json({ ok: false, mensagem: "Ação desconhecida." }, 400);

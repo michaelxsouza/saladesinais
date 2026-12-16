@@ -4,3 +4,15 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Cabeçalhos de segurança em todas as páginas.
+# Se algo do site deixar de carregar após o deploy, remova a linha Content-Security-Policy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://jogouganhou.io https://*.jogouganhou.io https://www.youtube.com https://player.vimeo.com https://*.pandavideo.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"

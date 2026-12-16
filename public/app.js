@@ -232,6 +232,17 @@
       setTimeout(conectarSSE, document.hidden ? 20000 : INTERVALO_SSE); // aba em segundo plano consulta menos
     });
 
+    // O servidor recusou a sessão (cookie ausente/expirado): volta para o login.
+    es.addEventListener("sessao", function () {
+      es.close();
+      var s = ler(CHAVE);
+      if (s && s.demo) return;
+      apagar(CHAVE);
+      localStorage.removeItem(CHAVE_JG);
+      location.hash = "";
+      location.reload();
+    });
+
     es.onerror = function () {
       es.close();
       setTimeout(conectarSSE, 15000);
