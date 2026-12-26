@@ -39,8 +39,8 @@ function falhou(chave: string) {
   if (tentativas.size > 5000) for (const [k, v] of tentativas) if (v.ate < Date.now()) tentativas.delete(k);
 }
 
-// ID fixo da Roleta Brasileira Live (confirmado pelo time JG)
-const GAME_ID_BRASILEIRA = "ba98551e-3ebc-4e8c-8759-bb3603ea54b5";
+// ID fixo da Roleta Brasileira Live (atualizado em 26/12/2026: a JG trocou o jogo para playtech/roleta-brasileira)
+const GAME_ID_BRASILEIRA = "53615cf4-ec4e-4f51-97a1-28d09b2312f9";
 
 // Verifica chave de admin (usado apenas para ações internas)
 function isAdmin(req: Request) {
