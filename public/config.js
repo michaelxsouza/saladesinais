@@ -14,10 +14,10 @@ window.SALA_CONFIG = {
       wsKey: "Roleta Brasileira - Playtech",
       gameId: "53615cf4-ec4e-4f51-97a1-28d09b2312f9",
       url: "https://jogouganhou.io/games/playtech/roleta-brasileira" },
-    // Immersive Roulette: sinais já funcionam (wsKey vem do socket). Falta gameId e url do jogo na JG
-    // para a mesa ao vivo abrir dentro da sala; até lá o botão leva para a casa.
     { id: "immersive-evolution", nome: "Immersive Roulette", provedor: "Evolution", semente: 200,
-      wsKey: "Immersive Roulette - Evolution" }
+      wsKey: "Immersive Roulette - Evolution",
+      gameId: "8af0b004-ea84-4df1-b0a4-f75ebebd86e6",
+      url: "https://jogouganhou.io/games/evolution/immersive-roulette" }
   ],
 
   // Troque para false quando quiser liberar a área de aulas.
